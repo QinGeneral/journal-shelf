@@ -1,0 +1,32 @@
+[submodule "english"]
+	path = upstream/english
+	url = https://github.com/hehonghui/awesome-english-ebooks.git
+	shallow = true
+[submodule "bilingual"]
+	path = upstream/bilingual
+	url = https://github.com/catpanda/economist-trans.git
+	shallow = true
+[submodule "translated"]
+	path = upstream/translated
+	url = https://github.com/sorrow233/economist-zh-archive.git
+	shallow = true
+[submodule "weekly"]
+	path = upstream/weekly
+	url = https://github.com/Monkfishare/The_Economist.git
+	shallow = true
+[submodule "ft"]
+	path = upstream/ft
+	url = https://github.com/FTChinese/ebook-new.git
+	shallow = true
+[submodule "atn"]
+	path = upstream/atn
+	url = https://github.com/Cerpint4xt/All_the_News_2_0_Component_One.git
+	shallow = true
+[submodule "bloom"]
+	path = upstream/bloom
+	url = https://github.com/philipperemy/financial-news-dataset.git
+	shallow = true
+[submodule "nytcn"]
+	path = upstream/nytcn
+	url = https://github.com/mahavivo/nytimes-chn.git
+	shallow = true

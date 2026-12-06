@@ -1,0 +1,30 @@
+# 刊架 / Folio
+
+[打开期刊阅读室](https://qingeneral.github.io/journal-shelf/)
+
+中文界面，可按刊名、年份、语言和文件格式筛选。进入刊物后按期号打开 EPUB 或 PDF。阅读器支持翻页、EPUB 章节目录、PDF 页码跳转，并在本浏览器保存阅读位置。「打开本地文件」完全在浏览器中处理。
+
+## 数据
+
+- [书架目录](public/catalog.json)包含逐期元数据、文件位置、来源和固定版本。GitHub 数据源通过 [Git 子模块](.gitmodules)关联，GitHub 会跳转到相应的上游快照。GitHub Releases 中的数据集以发布页提供。
+- [站内文件](public/books)保留 Gutenberg 的原始 EPUB 和 Full Circle Magazine 原始 PDF。其他公开期刊在用户打开时由浏览器读取上游文件。上游无法响应时，可以通过来源页或本地文件阅读。
+- 外部 HTML 专题和文章数据集在书架上标为「查看资料」。[来源与许可](SOURCES.md)说明每项内容如何使用。
+
+## 本地运行
+
+需要 Node.js 22 与 npm。
+
+```sh
+npm ci
+npm run dev
+```
+
+`npm run build` 生成 `dist/`。推送到 main 后，GitHub Actions 会部署 GitHub Pages。构建与阅读站内期刊均无需拉取子模块。
+
+要取得某个上游项目的实际文件，可以选择性初始化。例如中英对照版：
+
+```sh
+git submodule update --init --depth 1 upstream/bilingual
+```
+
+首次拉取上游项目可能涉及数 GB。维护者可在通过 GitHub CLI 登录后运行 `python3 scripts/catalog.py`，同时更新索引和子模块指向，并审核变动后提交。
