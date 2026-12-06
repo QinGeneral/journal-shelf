@@ -3,6 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "overrides": {
+    "epubjs": {
+      "@xmldom/xmldom": "0.8.15"
+    }
+  },
   "scripts": {
     "predev": "node scripts/pdf-assets.mjs",
     "dev": "vite --host 127.0.0.1",
