@@ -46,11 +46,11 @@ export function installPDFNotes(session, viewer, view, bus, position) {
   const byPage = new Map();
   function draw(pageElement) {
     if (!pageElement) return;
-    pageElement.querySelector(".pdf-underlines")?.remove();
+    pageElement.querySelector(".pdf-markers")?.remove();
     const rects = byPage.get(Number(pageElement.dataset.pageNumber));
     if (!rects?.length) return;
     const overlay = document.createElement("div");
-    overlay.className = "pdf-underlines";
+    overlay.className = "pdf-markers";
     overlay.setAttribute("aria-hidden", "true");
     for (const [left, top, width, height] of rects) {
       const line = document.createElement("i");

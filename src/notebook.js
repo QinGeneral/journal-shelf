@@ -28,7 +28,11 @@ export function showNotebook(main, openLocal) {
       for (const note of records) {
         const entry = element("article", "", "note-card");
         entry.append(element("small", note.format.toUpperCase() + " · " + note.location + " · " + new Date(note.created).toLocaleDateString("zh-CN")));
-        if (note.quote) entry.append(element("blockquote", note.quote));
+        if (note.quote) {
+          const quote = element("blockquote");
+          quote.append(element("mark", note.quote, "quote-ink"));
+          entry.append(quote);
+        }
         if (note.body) entry.append(element("p", note.body, "note-text"));
         const actions = element("div", "", "note-actions");
         const source = element(note.issueId ? "a" : "button", note.issueId ? "回到原文" : "打开原文件");

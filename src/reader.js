@@ -1,5 +1,6 @@
 import { resetContents, showContents, markCurrent } from "./reader-toc.js";
 import { readerNotes } from "./reader-notes.js";
+import { epubMarkers } from "./epub-markers.js";
 
 const byId = (id) => document.getElementById(id);
 const dialog = byId("reader"),
@@ -147,24 +148,13 @@ async function displayEPUB(s, bytes) {
     await rendition.display();
   }
   if (current !== s) return;
-  const marked = new Set();
   const recorder = readerNotes(s, () => {
     const start = rendition.location?.start;
     const index = start?.index ?? 0;
     const label = byId("toc").querySelector("[aria-current]")?.textContent;
     return { quote: "", location: label || "第 " + (index + 1) + " 节",
       anchor: { cfi: start?.cfi || book.spine.get(index).href } };
-  }, (notes) => {
-    const ranges = new Set(notes.filter((n) => n.quote).map((n) => n.anchor.cfi));
-    for (const cfi of marked) {
-      if (!ranges.has(cfi)) { rendition.annotations.remove(cfi, "underline"); marked.delete(cfi); }
-    }
-    for (const cfi of ranges) {
-      if (marked.has(cfi)) continue;
-      rendition.annotations.underline(cfi, {}, undefined, "folio-underline", { stroke: "#a15324", "stroke-opacity": "1" });
-      marked.add(cfi);
-    }
-  });
+  }, epubMarkers(book, rendition));
   const watched = new WeakSet();
   const watch = (contents) => {
     if (!contents?.document || watched.has(contents.document)) return;

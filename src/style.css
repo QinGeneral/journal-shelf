@@ -6,6 +6,7 @@
   --paper: #fbfaf7;
   --line: #b9b7ad;
   --rust: #94452e;
+  --marker-ink: rgba(246, 204, 76, 0.56);
   --serif: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
   --sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   color: var(--ink);
@@ -520,9 +521,15 @@ body.reading {
 #selection-tools button:hover { background: #3d4a60; }
 #note-feedback { pointer-events: none; }
 #note-feedback:not(:empty) { bottom: 78px; width: max-content; max-width: 90%; padding: 8px 14px; font-size: 14px; }
-.pdf-underlines { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-.pdf-underlines i { position: absolute; border-bottom: 2px solid #a15324; background: #ddb27329; }
-.folio-underline line { stroke: #a15324; stroke-width: 1.5px; }
+.pdf-markers { position: absolute; inset: 0; pointer-events: none; z-index: 2; mix-blend-mode: multiply; }
+.pdf-markers i { position: absolute; background: var(--marker-ink); border-radius: 2px 1px; }
+.folio-marker { fill: var(--marker-ink); fill-opacity: 1; stroke: none; }
+.folio-marker rect { transform-box: fill-box; rx: 2px; ry: 1px; }
+.epub-view > svg:has(.folio-marker) { mix-blend-mode: multiply; }
+.folio-marker rect, .pdf-markers i {
+  transform-origin: 50% 72%;
+  transform: skewX(-5deg) scaleY(.72);
+}
 #note-editor {
   color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
   width: min(480px, 94vw); max-height: 85dvh; padding: clamp(16px, 4vw, 28px);
@@ -545,8 +552,15 @@ body.reading {
 .notebook-issue h3 { margin: 20px 0 4px; font: 600 19px var(--serif); }
 .note-card { padding: 16px 0; border-bottom: 1px solid var(--line); }
 .note-card blockquote, #editor-quote {
-  white-space: pre-wrap; overflow-wrap: anywhere; border-left: 3px solid var(--rust);
-  background: #f3ede1; margin: 12px 0; padding: 10px 14px; font: 16px/1.6 var(--serif);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  margin: 12px 0; font: 16px/1.7 var(--serif);
+}
+.quote-ink {
+  color: inherit;
+  background: linear-gradient(to bottom, transparent 20%, var(--marker-ink) 24%, var(--marker-ink) 85%, transparent 90%);
+  border-radius: .14em .08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 #editor-quote { max-height: 20dvh; overflow: auto; }
 .note-text { white-space: pre-wrap; overflow-wrap: anywhere; }

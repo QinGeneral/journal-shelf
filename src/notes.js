@@ -107,7 +107,7 @@ let submit;
 
 export function editNote(note, onSave) {
   const quote = document.getElementById("editor-quote");
-  quote.textContent = note.quote;
+  quote.querySelector("mark").textContent = note.quote;
   quote.hidden = !note.quote;
   document.getElementById("editor-location").textContent = note.issueTitle + " · " + note.location;
   body.value = note.body;
