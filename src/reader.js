@@ -197,6 +197,42 @@ async function displayEPUB(s, bytes) {
   }
   if (current === s) message("");
 }
+async function fetchPublication(input, format, session) {
+  const origin = new URL(input, document.baseURI);
+  const candidates = [{ url: origin.href }];
+  if (origin.hostname === "raw.githubusercontent.com") {
+    const [, owner, repo, revision, ...parts] = origin.pathname.split("/");
+    const path = parts.join("/");
+    candidates.push({
+      url: "https://api.github.com/repos/" + owner + "/" + repo + "/contents/" + path + "?ref=" + revision,
+      headers: { Accept: "application/vnd.github.raw+json" },
+    });
+    candidates.push({ url: "https://cdn.jsdelivr.net/gh/" + owner + "/" + repo + "@" + revision + "/" + path });
+  }
+  for (const [index, candidate] of candidates.entries()) {
+    if (session.abort.signal.aborted) throw new DOMException("Cancelled", "AbortError");
+    const controller = new AbortController();
+    const cancel = () => controller.abort();
+    session.abort.signal.addEventListener("abort", cancel, { once: true });
+    const timer = setTimeout(cancel, 75000);
+    try {
+      if (index) message("正在尝试备用文件地址…");
+      const res = await fetch(candidate.url, { headers: candidate.headers, signal: controller.signal, credentials: "omit" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const bytes = await res.arrayBuffer();
+      const start = new Uint8Array(bytes, 0, Math.min(1024, bytes.byteLength));
+      const valid = format === "epub" ? start[0] === 80 && start[1] === 75 : new TextDecoder().decode(start).includes("%PDF");
+      if (!valid) throw new Error("Unexpected file format");
+      return bytes;
+    } catch (error) {
+      if (session.abort.signal.aborted) throw new DOMException("Cancelled", "AbortError");
+      if (index === candidates.length - 1) throw new Error("下载文件失败", { cause: error });
+    } finally {
+      clearTimeout(timer);
+      session.abort.signal.removeEventListener("abort", cancel);
+    }
+  }
+}
 export async function openReader(item) {
   dispose();
   const s = { ...item, abort: new AbortController() };
@@ -227,18 +263,14 @@ export async function openReader(item) {
   try {
     let bytes;
     if (item.input instanceof File) bytes = await item.input.arrayBuffer();
-    else {
-      const res = await fetch(item.input, {
-        signal: s.abort.signal,
-        credentials: "omit",
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      bytes = await res.arrayBuffer();
-    }
+    else bytes = await fetchPublication(item.input, item.format, s);
     if (current !== s || !s.alive()) return;
     if (s.format === "pdf") await displayPDF(s, bytes);
     else await displayEPUB(s, bytes);
   } catch (e) {
-    if (e.name !== "AbortError") failure(s);
+    if (e.name !== "AbortError" && current === s) {
+      console.warn("Folio reader:", e.message || e.name);
+      failure(s);
+    }
   }
 }
