@@ -1,6 +1,7 @@
 import { EventBus, PDFViewer } from "pdfjs-dist/web/pdf_viewer.mjs";
 import "pdfjs-dist/web/pdf_viewer.css";
 import { showContents, markCurrent } from "./reader-toc.js";
+import { installPDFNotes } from "./pdf-notes.js";
 
 // Earlier releases saved the page number alone. New positions also retain the
 // viewport's top edge in PDF coordinates, independent of the screen width.
@@ -31,7 +32,8 @@ export function mountPDFScroll({ doc, view, position, session, saved, save, read
   });
   session.pdfViewer = viewer;
 
-  const target = savedLocation(saved, doc.numPages);
+  const target = savedLocation(session.startAnchor ? JSON.stringify(session.startAnchor) : saved, doc.numPages);
+  let readingPosition = target;
   bus.on("pagesinit", () => {
     viewer.currentScaleValue = "page-width";
     if (Number.isFinite(target.top)) {
@@ -47,6 +49,7 @@ export function mountPDFScroll({ doc, view, position, session, saved, save, read
       target: String(index + 1),
     }));
     showContents(pages, (page) => { viewer.currentPageNumber = Number(page); });
+    installPDFNotes(session, viewer, view, bus, () => readingPosition);
     viewer.update();
   });
   bus.on("updateviewarea", ({ location }) => {
@@ -54,7 +57,8 @@ export function mountPDFScroll({ doc, view, position, session, saved, save, read
     const page = viewer.currentPageNumber;
     position.textContent = page + " / " + doc.numPages;
     markCurrent(String(page));
-    save(JSON.stringify({ page: location.pageNumber, top: location.top }));
+    readingPosition = { page: location.pageNumber, top: location.top };
+    save(JSON.stringify(readingPosition));
   });
   bus.on("pagerendered", ({ error }) => { if (error) failed(); else ready(); });
   let width = view.clientWidth;

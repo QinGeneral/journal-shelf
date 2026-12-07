@@ -1,4 +1,5 @@
 import { resetContents, showContents, markCurrent } from "./reader-toc.js";
+import { readerNotes } from "./reader-notes.js";
 
 const byId = (id) => document.getElementById(id);
 const dialog = byId("reader"),
@@ -131,21 +132,56 @@ async function displayEPUB(s, bytes) {
       if (!sections.has(section.index)) sections.set(section.index, []);
       let fragment = href.split("#")[1];
       try { if (fragment) fragment = decodeURIComponent(fragment); } catch { /* Literal ID. */ }
-      sections.get(section.index).push({ href, fragment });
+      sections.get(section.index).push({ href, fragment, label: label.trim() });
     }
     return { target: href, label: label.trim(), children: buildEntries(subitems || []) };
   });
   const chapters = nav.toc?.length ? nav.toc : book.spine.spineItems.filter((s) => s.linear)
     .map((s) => ({ href: s.href, label: "第 " + (s.index + 1) + " 节" }));
   showContents(buildEntries(chapters), (href) => rendition.display(href).catch(() => failure(s)));
-  const saved = progress(s.key);
+  const saved = s.startAnchor?.cfi || progress(s.key);
   try {
     await rendition.display(saved || undefined);
   } catch (e) {
     if (!saved) throw e;
     await rendition.display();
   }
-  if (current === s) message("");
+  if (current !== s) return;
+  const marked = new Set();
+  const recorder = readerNotes(s, () => {
+    const start = rendition.location?.start;
+    const index = start?.index ?? 0;
+    const label = byId("toc").querySelector("[aria-current]")?.textContent;
+    return { quote: "", location: label || "第 " + (index + 1) + " 节",
+      anchor: { cfi: start?.cfi || book.spine.get(index).href } };
+  }, (notes) => {
+    const ranges = new Set(notes.filter((n) => n.quote).map((n) => n.anchor.cfi));
+    for (const cfi of marked) {
+      if (!ranges.has(cfi)) { rendition.annotations.remove(cfi, "underline"); marked.delete(cfi); }
+    }
+    for (const cfi of ranges) {
+      if (marked.has(cfi)) continue;
+      rendition.annotations.underline(cfi, {}, undefined, "folio-underline", { stroke: "#a15324", "stroke-opacity": "1" });
+      marked.add(cfi);
+    }
+  });
+  const watched = new WeakSet();
+  const watch = (contents) => {
+    if (!contents?.document || watched.has(contents.document)) return;
+    watched.add(contents.document);
+    recorder.watch(contents.document, (range) => {
+      let label = "第 " + (contents.sectionIndex + 1) + " 节";
+      for (const entry of sections.get(contents.sectionIndex) || []) {
+        const element = entry.fragment && contents.document.getElementById(entry.fragment);
+        if (element && range.comparePoint(element, 0) > 0) break;
+        if (!entry.fragment || element) label = entry.label;
+      }
+      return { location: label, anchor: { cfi: contents.cfiFromRange(range) } };
+    });
+  };
+  rendition.hooks.content.register(watch);
+  rendition.getContents().forEach(watch);
+  message("");
 }
 async function fetchPublication(input, format, session) {
   const origin = new URL(input, document.baseURI);

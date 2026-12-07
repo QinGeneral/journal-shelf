@@ -1,6 +1,8 @@
 import "./style.css";
 import { openReader, closeReader } from "./reader.js";
 import { dismissContents } from "./reader-toc.js";
+import { getNote, noteRoute, notesChangedInOtherTab, readAnchor } from "./notes.js";
+import { showNotebook } from "./notebook.js";
 
 const main = document.querySelector("#main");
 const picker = document.querySelector("#local-file");
@@ -15,6 +17,7 @@ const sources = new Map(library?.sources.map((s) => [s.id, s]));
 const issues = new Map(library?.issues.map((i) => [i.id, i]));
 const state = { q: "", lang: "全部", format: "全部", page: 1 };
 let local,
+  pendingLocalNote,
   returnRoute = "#",
   loadId = 0,
   insideReader = false;
@@ -253,9 +256,10 @@ function showSources() {
     "</div>";
 }
 function route() {
-  const path = location.hash.slice(1).split("/");
+  const [routePath, query] = location.hash.slice(1).split("?");
+  const path = routePath.split("/");
   const token = ++loadId;
-  if (!library) {
+  if (!library && path[0] !== "notes") {
     main.innerHTML =
       '<p class="empty">无法加载期刊索引。<button onclick="location.reload()">重新加载</button></p>';
     return;
@@ -266,14 +270,24 @@ function route() {
     if (i && Object.hasOwn(i.files, fmt)) {
       insideReader = true;
       if (!main.querySelector(".feature,.title-block")) shelf();
+      const key = i.key || i.id + "-" + fmt;
+      let note;
+      if (path[3]) {
+        try { note = getNote(path[3]); } catch { /* Open the issue when storage is unavailable. */ }
+      }
+      document.getElementById("reader-close").textContent = returnRoute === "#notes" ? "返回笔记" : "返回书架";
       openReader({
+        publication: i.pub ? pubs.get(i.pub).name : "本地文件",
+        issueId: i.pub ? i.id : null,
+        issueTitle: [i.date, i.title].filter(Boolean).join(" · "),
+        startAnchor: note?.bookKey === key ? note.anchor : readAnchor(fmt, query),
         title: i.pub
           ? pubs.get(i.pub).name + " · " + i.date + " · " + i.title
           : i.title,
         format: fmt,
         input: i.files[fmt],
         url: i.url,
-        key: i.key || i.id + "-" + fmt,
+        key,
         alive: () => token === loadId,
       });
       return;
@@ -287,17 +301,36 @@ function route() {
   if (hash !== returnRoute) state.page = 1;
   returnRoute = hash;
   const sourcePage = path[0] === "sources";
-  document.querySelector("#nav-shelf").classList.toggle("active", !sourcePage);
-  document.querySelector("#nav-sources").classList.toggle("active", sourcePage);
-  if (sourcePage) showSources();
+  const notesPage = path[0] === "notes";
+  const activeTab = notesPage ? "nav-notes" : sourcePage ? "nav-sources" : "nav-shelf";
+  for (const link of document.querySelectorAll(".mast nav a")) {
+    link.classList.toggle("active", link.id === activeTab);
+    if (link.id === activeTab) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  if (notesPage) showNotebook(main, openLocalNote);
+  else if (sourcePage) showSources();
   else if (path[0] === "pub" && pubs.has(path[1])) showPub(pubs.get(path[1]));
   else shelf();
 }
-document.querySelector("#open-file").onclick = () => picker.click();
+function openLocalNote(note) {
+  if (local?.key === note.bookKey) { location.hash = noteRoute(note); return; }
+  pendingLocalNote = note;
+  picker.click();
+}
+document.querySelector("#open-file").onclick = () => { pendingLocalNote = null; picker.click(); };
+picker.addEventListener("cancel", () => { pendingLocalNote = null; });
 picker.onchange = () => {
   const file = picker.files[0];
   picker.value = "";
   if (!file) return;
+  const target = pendingLocalNote;
+  pendingLocalNote = null;
+  const key = ["local", file.name, file.size, file.lastModified].join("-");
+  if (target && target.bookKey !== key) {
+    alert("请选择这条笔记对应的原文件：" + target.issueTitle);
+    return;
+  }
   const fmt = file.name.split(".").pop().toLowerCase();
   if (!["pdf", "epub"].includes(fmt)) {
     alert("请选择 PDF 或 EPUB 文件。");
@@ -305,12 +338,13 @@ picker.onchange = () => {
   }
   local = {
     id: "local",
-    key: ["local", file.name, file.size, file.lastModified].join("-"),
+    key,
     title: file.name,
     files: { [fmt]: file },
   };
-  if (location.hash === "#read/local/" + fmt) route();
-  else location.hash = "read/local/" + fmt;
+  const next = target ? noteRoute(target) : "#read/local/" + fmt;
+  if (location.hash === next) route();
+  else location.hash = next;
 };
 document.querySelector("#reader-close").onclick = () => {
   if (insideReader) location.replace(returnRoute);
@@ -320,4 +354,7 @@ document.querySelector("#reader").addEventListener("cancel", (event) => {
   if (!dismissContents()) document.querySelector("#reader-close").click();
 });
 window.addEventListener("hashchange", route);
+window.addEventListener("storage", (event) => {
+  if (location.hash === "#notes" && notesChangedInOtherTab(event)) showNotebook(main, openLocalNote);
+});
 route();
