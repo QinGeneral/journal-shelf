@@ -5,6 +5,7 @@ import subprocess
 import time
 from pathlib import Path
 from urllib.parse import quote
+from backfiles import extend
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOS = {
@@ -30,6 +31,7 @@ PUBS = [
 ]
 publications = [dict(zip(("id", "name", "en", "mark", "color"), row)) for row in PUBS]
 issues, sources, pins = [], [], {}
+blob_by_url = {}
 local_files = {
     "pg8498": ("atlantic","1857-11","创刊号 · 第一卷第一期",8498,{"epub":"atlantic-1857-11.epub"}),
     "pg10138": ("atlantic","1857-12","第一卷第二期",10138,{"epub":"atlantic-1857-12.epub"}),
@@ -55,16 +57,20 @@ def github_source(key, repo, title, note):
     sources.append(dict(id=key, title=title, url=url, note=note, revision=sha))
     return url, sha
 
-def index_files(key, repo, url, sha):
+def tree_at(repo, sha):
     tree = api(f"repos/{repo}/git/trees/{sha}?recursive=1")
     if tree.get("truncated"):
         raise ValueError(f"Incomplete tree for {repo}")
+    return tree["tree"]
+
+def index_files(key, repo, url, sha):
     grouped = {}
-    for entry in tree["tree"]:
+    for entry in tree_at(repo, sha):
         path = entry["path"]
         ext = path.rsplit(".", 1)[-1].lower()
         if entry["type"] != "blob" or ext not in ("epub", "pdf"):
             continue
+        blob_by_url[f"https://raw.githubusercontent.com/{repo}/{sha}/{quote(path)}"] = entry["sha"]
         dates = re.findall(r"(?<!\d)(20\d\d)[.\-_](\d\d)[.\-_](\d\d)", path)
         annual = re.search(r"World_Ahead/TE_the-world-ahead-(\d{4})", path)
         if not dates and not annual:
@@ -129,6 +135,7 @@ add("mit-2005-04","mit","2005-04","2005 年 4 月刊","英文","mitpdf",
     "https://s3.amazonaws.com/files.technologyreview.com/p/pub/magazine/archive/MIT-Technology-Review-2005-04.pdf",
     {"pdf":"https://s3.amazonaws.com/files.technologyreview.com/p/pub/magazine/archive/MIT-Technology-Review-2005-04.pdf"})
 add("mit-corpus","mit","","历史科技文章 · 英文语料","英文","mitdata",sources[-2]["url"])
+extend(issues, sources, tree_at, blob_by_url)
 if len(set(i["id"] for i in issues)) != len(issues):
     raise ValueError("Duplicate issue IDs")
 for issue in issues:
@@ -144,4 +151,4 @@ for key, (repo, sha) in pins.items():
     subprocess.run(["git","update-index","--add","--cacheinfo",f"160000,{sha},{path}"], cwd=ROOT, check=True)
 (ROOT/".gitmodules").write_text("".join(modules))
 (ROOT/"public"/"catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=1)+"\n")
-print(f"{len(publications)} publications, {len(issues)} entries, {len(pins)} Git sources")
+print(f"{len(publications)} publications, {len(issues)} entries, {len(sources)} sources, {len(pins)} submodules")

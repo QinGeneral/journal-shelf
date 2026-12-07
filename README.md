@@ -10,7 +10,7 @@
 
 顶部「笔记」按期刊和期号汇总，支持回到原文、编辑、删除及导出全部笔记为 Markdown。笔记存放在当前浏览器的站点存储中，清除站点数据前可先导出。扫描 PDF 没有文字层时可以通过阅读器顶部的「记笔记」记录当前页。
 
-- [书架目录](public/catalog.json)包含逐期元数据、文件位置、来源和固定版本。GitHub 数据源通过 [Git 子模块](.gitmodules)关联，GitHub 会跳转到相应的上游快照。GitHub Releases 中的数据集以发布页提供。
+- [书架目录](public/catalog.json)包含逐期元数据、文件位置、来源和固定版本。[Git 子模块](.gitmodules)记录主要来源，[历史期刊补录脚本](scripts/backfiles.py)记录补充归档的固定提交与已核对的合刊。GitHub Releases 中的数据集以发布页提供。
 - [站内文件](public/books)保留 Gutenberg 的原始 EPUB 和 Full Circle Magazine 原始 PDF。其他公开期刊在用户打开时由浏览器读取上游文件。上游无法响应时，可以通过来源页或本地文件阅读。
 - 外部 HTML 专题和文章数据集在书架上标为「查看资料」。[来源与许可](SOURCES.md)说明每项内容如何使用。
 
