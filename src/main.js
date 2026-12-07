@@ -102,11 +102,16 @@ function matching(i) {
       (f === "其他资料"
         ? formats(i).length === 0
         : formats(i).includes(f.toLowerCase()))) &&
-    [p.name, p.en, i.date, i.title, i.lang, sources.get(i.source)?.title]
+    [p.name, p.en, i.date, i.title, i.lang, editionLabel(i), sources.get(i.source)?.title]
       .join(" ")
       .toLowerCase()
       .includes(state.q.trim().toLowerCase())
   );
+}
+function editionLabel(i) {
+  if (!i.edition || i.edition.startsWith(i.lang)) return i.edition || i.lang;
+  if (i.edition === "试读本") return i.lang + i.edition;
+  return i.lang + " · " + i.edition;
 }
 function journalBlock(p, items) {
   return (
@@ -196,9 +201,7 @@ function showPub(p) {
             .map(
               (i) =>
                 '<article class="issue"><div><small>' +
-                escape(i.date || "历史选篇") +
-                " · " +
-                escape(i.lang) +
+                escape([i.titleKind === "dated" ? "" : i.date || "历史选篇", editionLabel(i)].filter(Boolean).join(" · ")) +
                 "</small><h3>" +
                 escape(i.title) +
                 "</h3><p>" +
@@ -208,6 +211,7 @@ function showPub(p) {
                   .map((f) => readLink(i, f))
                   .join("") +
                 outgoing(i.url, formats(i).length ? "来源" : "查看资料") +
+                (i.titleSource ? outgoing(i.titleSource, "期名出处") : "") +
                 "</div></article>",
             )
             .join("") +
@@ -277,14 +281,13 @@ function route() {
         try { note = getNote(path[3]); } catch { /* Open the issue when storage is unavailable. */ }
       }
       document.getElementById("reader-close").textContent = returnRoute === "#notes" ? "返回笔记" : "返回书架";
+      const issueTitle = [i.titleKind === "dated" ? "" : i.date, i.title, i.edition && editionLabel(i)].filter(Boolean).join(" · ");
       openReader({
         publication: i.pub ? pubs.get(i.pub).name : "本地文件",
         issueId: i.pub ? i.id : null,
-        issueTitle: [i.date, i.title].filter(Boolean).join(" · "),
+        issueTitle,
         startAnchor: note?.bookKey === key ? note.anchor : readAnchor(fmt, query),
-        title: i.pub
-          ? pubs.get(i.pub).name + " · " + i.date + " · " + i.title
-          : i.title,
+        title: i.pub && i.titleKind !== "dated" ? pubs.get(i.pub).name + " · " + issueTitle : issueTitle,
         format: fmt,
         input: i.files[fmt],
         url: i.url,
