@@ -1,5 +1,6 @@
 import { editNote, getNote, listNotes, notesChangedInOtherTab, removeNote, sameExcerpt, saveNote } from "./notes.js";
 import { dismissContents } from "./reader-toc.js";
+import { selectedLine, tappedLine, trackReaderPopover } from "./reader-popover.js";
 
 const tools = document.getElementById("selection-tools");
 const headerNote = document.getElementById("reader-note");
@@ -19,21 +20,25 @@ export function dismissMarkList() {
 
 export function marksAtPoint(root, x, y) {
   const ids = new Set();
+  let stroke;
   const contains = (el) => {
     const r = el.getBoundingClientRect();
     return x >= r.left - 1 && x <= r.right + 1 && y >= r.top - 2 && y <= r.bottom + 2;
   };
   for (const mark of root.querySelectorAll("[data-note-ids]")) {
-    if (contains(mark) && (!mark.childElementCount || Array.from(mark.children).some(contains))) {
-      for (const id of mark.dataset.noteIds.split(" ")) ids.add(id);
-    }
+    if (!contains(mark)) continue;
+    const line = mark.childElementCount ? Array.from(mark.children).find(contains) : mark;
+    if (!line) continue;
+    stroke ??= line;
+    for (const id of mark.dataset.noteIds.split(" ")) ids.add(id);
   }
-  return ids;
+  if (stroke) return { ids, anchor: tappedLine(stroke, x) };
 }
 
 export function readerNotes(session, currentPosition, paint) {
   const signal = session.abort.signal;
-  let selected, sourceDocument, timer;
+  const showPopover = trackReaderPopover(signal);
+  let selected, sourceDocument, selectionLine, timer;
   let notes = [];
 
   function notify(text) {
@@ -54,7 +59,7 @@ export function readerNotes(session, currentPosition, paint) {
     selected = null;
     tools.hidden = true;
     sourceDocument?.getSelection()?.removeAllRanges();
-    sourceDocument = null;
+    sourceDocument = selectionLine = null;
   }
   function record(candidate) {
     const existing = notes.find((n) => sameExcerpt(n, candidate));
@@ -89,7 +94,7 @@ export function readerNotes(session, currentPosition, paint) {
     reload();
     notify("已删除");
   }
-  function showList(records, title) {
+  function showList(records, title, anchor) {
     if (!records.length) return;
     clearSelection();
     list.replaceChildren();
@@ -110,7 +115,8 @@ export function readerNotes(session, currentPosition, paint) {
       row.append(info, button);
       list.append(row);
     }
-    panel.hidden = false;
+    list.scrollTop = 0;
+    showPopover(panel, anchor);
   }
 
   headerNote.disabled = false;
@@ -129,7 +135,7 @@ export function readerNotes(session, currentPosition, paint) {
   deleteSelection.addEventListener("click", () => {
     const matches = notes.filter((note) => sameExcerpt(note, selected));
     if (matches.length === 1) remove(matches[0]);
-    else showList(matches, "选中的标记");
+    else showList(matches, "选中的标记", selectionLine);
   }, { signal });
   document.getElementById("close-marks").addEventListener("click", dismissMarkList, { signal });
   issueNotes.addEventListener("click", () => { dismissContents(); showList(notes, "本期笔记"); }, { signal });
@@ -155,24 +161,26 @@ export function readerNotes(session, currentPosition, paint) {
         const quote = selection?.toString().trim();
         if (!quote || !selection.rangeCount) {
           if (sourceDocument !== doc) return;
-          selected = sourceDocument = null;
+          selected = sourceDocument = selectionLine = null;
         } else {
           dismissMarkList();
           const point = locate(selection.getRangeAt(0));
           selected = point ? { ...point, quote } : null;
+          selectionLine = selected && selectedLine(selection);
           sourceDocument = doc;
         }
-        tools.hidden = !selected;
         deleteSelection.hidden = !notes.some((note) => sameExcerpt(note, selected));
+        if (selected) showPopover(tools, selectionLine);
+        else tools.hidden = true;
       };
       doc.addEventListener("selectionchange", selectionChanged, { signal });
       clickRoot.addEventListener("click", (event) => {
         if (doc.getSelection()?.toString().trim() || event.detail > 1) return;
-        const ids = hitTest(event);
-        if (!ids?.size) { dismissMarkList(); return; }
+        const hit = hitTest(event);
+        if (!hit) { dismissMarkList(); return; }
         event.preventDefault();
         event.stopPropagation();
-        showList(notes.filter((note) => ids.has(note.id)), "选中的标记");
+        showList(notes.filter((note) => hit.ids.has(note.id)), "选中的标记", hit.anchor);
       }, { signal, capture: true });
     },
   };
