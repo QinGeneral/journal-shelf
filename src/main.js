@@ -1,4 +1,5 @@
 import "./style.css";
+import coverIndex from "./issue-covers.json";
 import { openReader, closeReader } from "./reader.js";
 import { dismissContents } from "./reader-toc.js";
 import { dismissMarkList } from "./reader-notes.js";
@@ -16,6 +17,19 @@ const library = await fetch("./catalog.json")
 const pubs = new Map(library?.publications.map((p) => [p.id, p]));
 const sources = new Map(library?.sources.map((s) => [s.id, s]));
 const issues = new Map(library?.issues.map((i) => [i.id, i]));
+const latestIssues = new Map();
+const chronology = new Intl.Collator("zh-CN", { numeric: true });
+function compareIssues(a, b) {
+  const dateA = coverIndex.issueDates[a.id] || a.date;
+  const dateB = coverIndex.issueDates[b.id] || b.date;
+  return chronology.compare(dateB, dateA) || Number(b.lang === "英文") - Number(a.lang === "英文") ||
+    a.title.localeCompare(b.title, "zh-CN");
+}
+for (const issue of library?.issues || []) {
+  if (!Object.keys(issue.files).length) continue;
+  const previous = latestIssues.get(issue.pub);
+  if (!previous || compareIssues(issue, previous) < 0) latestIssues.set(issue.pub, issue);
+}
 const state = { q: "", lang: "全部", format: "全部", page: 1 };
 let local,
   pendingLocalNote,
@@ -113,22 +127,41 @@ function editionLabel(i) {
   if (i.edition === "试读本") return i.lang + i.edition;
   return i.lang + " · " + i.edition;
 }
+function coverImage(issue, className) {
+  const file = issue && coverIndex.images[issue.id];
+  if (!file) return "";
+  return '<img class="' + className + '" src="./covers/' + file +
+    '.webp" alt="" loading="lazy" decoding="async">';
+}
 function journalBlock(p, items) {
-  return (
-    '<a class="publication" href="#pub/' +
-    p.id +
-    '"><span class="spine" style="--ink:' +
-    p.color +
-    '">' +
-    p.mark +
-    '</span><span class="pub-name"><b>' +
-    escape(p.name) +
-    "</b><i>" +
-    escape(p.en) +
-    '</i></span><span class="count">' +
-    items.length +
-    ' 个条目</span><span class="arrow" aria-hidden="true">›</span></a>'
-  );
+  const latest = latestIssues.get(p.id);
+  const image = coverImage(latest, "publication-cover");
+  const date = latest ? '<small>最近一期 · ' + escape(latest.date) + '</small>' : "";
+  return '<a class="publication" href="#pub/' + escape(p.id) + '">' +
+    '<span class="publication-art" style="--publication-color:' + escape(p.color) + '">' +
+    (image || '<span class="publication-mark">' + escape(p.mark) + '</span>') + '</span>' +
+    '<span class="pub-name"><b>' + escape(p.name) + '</b><i>' + escape(p.en) + '</i>' + date + '</span>' +
+    '<span class="pub-count">' + items.length + ' 个条目</span></a>';
+}
+function issueCard(i) {
+  const image = coverImage(i, "issue-cover");
+  const primaryFormat = i.files.epub ? "epub" : i.files.pdf ? "pdf" : null;
+  const page = primaryFormat ? "#read/" + encodeURIComponent(i.id) + "/" + primaryFormat : escape(i.url);
+  const external = primaryFormat ? "" : ' target="_blank" rel="noopener noreferrer"';
+  const cover = image
+    ? '<a class="issue-art" href="' + page + '"' + external + ' aria-label="打开：' + escape(i.title) + '">' + image + '</a>'
+    : "";
+  const meta = [i.titleKind === "dated" ? "" : i.date || "历史选篇", editionLabel(i)].filter(Boolean).join(" · ");
+  const [original, ...subtitle] = i.title.split(" · ");
+  const translated = /^[A-Za-z0-9“‘]/.test(original) && /[\u3400-\u9fff]/.test(subtitle[0] || "");
+  const heading = translated
+    ? escape(original) + '<span class="issue-translation">' + escape(subtitle.join(" · ")) + '</span>'
+    : escape(i.title);
+  return '<article class="issue' + (image ? '' : ' issue-text') + '">' + cover +
+    '<div class="issue-copy"><small>' + escape(meta) + '</small><h3>' + heading + '</h3><p>' +
+    escape(sources.get(i.source).title) + '</p></div><div class="actions">' +
+    formats(i).map(f => readLink(i, f)).join("") + outgoing(i.url, primaryFormat ? "来源" : "查看资料") +
+    (i.titleSource ? outgoing(i.titleSource, "期名出处") : "") + '</div></article>';
 }
 function sectionTitle(title, meta = "") {
   return (
@@ -184,11 +217,7 @@ function showPub(p) {
   const render = () => {
     const rows = library.issues
       .filter((i) => i.pub === p.id && matching(i))
-      .sort(
-        (a, b) =>
-          b.date.localeCompare(a.date) ||
-          a.title.localeCompare(b.title, "zh-CN"),
-      );
+      .sort(compareIssues);
     const limit = 24,
       pages = Math.max(1, Math.ceil(rows.length / limit));
     state.page = Math.min(state.page, pages);
@@ -198,22 +227,7 @@ function showPub(p) {
         ? '<div class="editions">' +
           rows
             .slice((state.page - 1) * limit, state.page * limit)
-            .map(
-              (i) =>
-                '<article class="issue"><div><small>' +
-                escape([i.titleKind === "dated" ? "" : i.date || "历史选篇", editionLabel(i)].filter(Boolean).join(" · ")) +
-                "</small><h3>" +
-                escape(i.title) +
-                "</h3><p>" +
-                escape(sources.get(i.source).title) +
-                '</p></div><div class="actions">' +
-                formats(i)
-                  .map((f) => readLink(i, f))
-                  .join("") +
-                outgoing(i.url, formats(i).length ? "来源" : "查看资料") +
-                (i.titleSource ? outgoing(i.titleSource, "期名出处") : "") +
-                "</div></article>",
-            )
+            .map(issueCard)
             .join("") +
           "</div>" +
           (pages > 1
@@ -302,7 +316,10 @@ function route() {
   insideReader = false;
   closeReader();
   const hash = location.hash || "#";
-  if (hash !== returnRoute) state.page = 1;
+  if (hash !== returnRoute) {
+    state.page = 1;
+    if (path[0] === "pub") window.scrollTo(0, 0);
+  }
   returnRoute = hash;
   const sourcePage = path[0] === "sources";
   const notesPage = path[0] === "notes";

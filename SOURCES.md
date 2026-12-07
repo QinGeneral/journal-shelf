@@ -21,6 +21,10 @@
 
 [期名表](scripts/issue_titles.csv)按刊物和日期维护。封面题名可在条目的「来源」或所收文件中核对，另外采用的出版档案、期号索引或对应英文版列在「期名出处」。试读、全译本和简报等版本信息随期名独立展示。
 
+书架图标使用馆藏中最新可读期号的封面。年度特刊按出版或 EPUB 标注的日期排序。期号卡片的缩略图取自对应 EPUB 的封面、PDF 的实际封面页或报纸选页。中文简报和全译本共用已核对的当期原刊封面，FT 中文网访谈专题使用原网页封面插图。没有可核实封面的网页或数据集显示文字卡片。
+
+缩略图保存在 [public/covers](public/covers)，通过[封面索引](src/issue-covers.json)关联原条目。新增一期后，可用 `python3 scripts/issue_cover.py 条目ID 文件路径` 登记封面。脚本使用 Pillow 生成 WebP，PDF 还需 Poppler 的 `pdftoppm`，可用 `--page 页码` 指定封面页。
+
 除上列站内文件外，阅读器从上游获取 EPUB 和 PDF。彭博条目含《Bloomberg Businessweek》英文原刊，金融时报 1992 年的两条记录各为两页历史选页。MIT 历史期刊 PDF 由出版方托管，Full Circle 的中文 PDF 来自翻译组的排版归档。FT 中文专题和财经、科技文章数据集保留为外部资料入口。原出版物的权利归其权利人，上游软件许可证按各项目声明适用。
 
 阅读器使用 [PDF.js](https://github.com/mozilla/pdf.js)（Apache-2.0）和 [epub.js](https://github.com/futurepress/epub.js)（BSD-2-Clause）。
