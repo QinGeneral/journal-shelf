@@ -136,12 +136,12 @@ function coverImage(issue, className) {
 function journalBlock(p, items) {
   const latest = latestIssues.get(p.id);
   const image = coverImage(latest, "publication-cover");
-  const date = latest ? '<small>最近一期 · ' + escape(latest.date) + '</small>' : "";
+  const date = latest ? '<span>最新 ' + escape(latest.date) + '</span>' : "";
   return '<a class="publication" href="#pub/' + escape(p.id) + '">' +
     '<span class="publication-art" style="--publication-color:' + escape(p.color) + '">' +
     (image || '<span class="publication-mark">' + escape(p.mark) + '</span>') + '</span>' +
-    '<span class="pub-name"><b>' + escape(p.name) + '</b><i>' + escape(p.en) + '</i>' + date + '</span>' +
-    '<span class="pub-count">' + items.length + ' 个条目</span></a>';
+    '<span class="pub-name"><b>' + escape(p.name) + '</b><i>' + escape(p.en) + '</i>' +
+    '<small class="pub-meta">' + date + '<span>共 ' + items.length + ' 条</span></small></span></a>';
 }
 function issueCard(i) {
   const image = coverImage(i, "issue-cover");
