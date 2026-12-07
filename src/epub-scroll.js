@@ -1,6 +1,16 @@
 import ContinuousViewManager from "epubjs/src/managers/continuous/index.js";
 
 export default class VerticalReader extends ContinuousViewManager {
+  async display(section, target) {
+    const result = await super.display(section, target);
+    if (this.settings.axis === "vertical" && this.layout?.name === "reflowable" && target === section.href) {
+      // A short section cannot reach the top until fill() has added its neighbours.
+      const view = this.views.find(section);
+      if (view) this.scrollBy(0, view.position().top - this.container.getBoundingClientRect().top, true);
+    }
+    return result;
+  }
+
   currentLocation() {
     if (this.settings.axis !== "vertical" || this.layout?.name !== "reflowable") return super.currentLocation();
     // Reporting progress during a swipe must not reformat every live iframe.

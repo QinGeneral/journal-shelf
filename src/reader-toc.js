@@ -13,7 +13,7 @@ function setDrawer(open) {
   shade.hidden = !open;
   stage.inert = open;
   toggle.setAttribute("aria-expanded", String(open));
-  if (open) (active || list.querySelector("button"))?.focus();
+  if (open) (active || list.querySelector("button:enabled"))?.focus();
 }
 
 export function dismissContents() {
@@ -49,12 +49,13 @@ export function resetContents(title = "") {
 
 export function showContents(entries, onNavigate) {
   function add(items, parent) {
-    for (const { label, target, children } of items) {
+    for (const { label, target, fallback, children } of items) {
       const row = document.createElement("li");
       const button = document.createElement("button");
       button.textContent = label;
-      button.dataset.target = target;
-      if (!buttons.has(target)) buttons.set(target, button);
+      if (target || fallback) button.dataset.target = target || fallback;
+      else button.disabled = true;
+      if (target && !buttons.has(target)) buttons.set(target, button);
       row.append(button);
       if (children?.length) {
         const group = document.createElement("ul");

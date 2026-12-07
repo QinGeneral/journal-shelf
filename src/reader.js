@@ -1,6 +1,7 @@
 import { resetContents, showContents, markCurrent } from "./reader-toc.js";
 import { marksAtPoint, readerNotes } from "./reader-notes.js";
 import { epubMarkers } from "./epub-markers.js";
+import { epubContents } from "./epub-toc.js";
 
 const byId = (id) => document.getElementById(id);
 const dialog = byId("reader"),
@@ -38,8 +39,9 @@ export function closeReader() {
   document.body.classList.remove("reading");
   view.replaceChildren();
 }
-function message(text) {
+function message(text, chapterNotice = false) {
   status.textContent = text;
+  status.classList.toggle("chapter-notice", chapterNotice);
   status.hidden = !text;
 }
 function failure(s) {
@@ -103,12 +105,23 @@ async function displayEPUB(s, bytes) {
     allowScriptedContent: false,
     allowPopups: false,
   });
+  let opened = false;
+  function chapterFailure() {
+    if (current !== s || !s.alive()) return;
+    if (opened) message("该章节未能打开，可从目录选择其他章节。", true);
+    else failure(s);
+  }
+  rendition.on("displayError", chapterFailure);
   rendition.on("displayed", () => {
     // epub.js can mark a no-op scroll to the current offset as silent. Let the
     // next user scroll load adjacent sections even if it reaches the edge.
     rendition.manager.ignore = false;
+    if (current === s && status.classList.contains("chapter-notice")) message("");
   });
-  const sections = new Map();
+  const nav = await book.loaded.navigation;
+  if (current !== s) return;
+  const { entries, sections } = await epubContents(book, nav);
+  if (current !== s) return;
   rendition.on("relocated", (loc) => {
     if (current !== s) return;
     position.textContent = "第 " + (loc.start.index + 1) + " / " + book.spine.length + " 节";
@@ -127,22 +140,6 @@ async function displayEPUB(s, bytes) {
     }
     markCurrent(target);
   });
-  rendition.on("displayError", () => failure(s));
-  const nav = await book.loaded.navigation;
-  if (current !== s) return;
-  const buildEntries = (items) => items.map(({ href, label, subitems }) => {
-    const section = book.spine.get(href);
-    if (section) {
-      if (!sections.has(section.index)) sections.set(section.index, []);
-      let fragment = href.split("#")[1];
-      try { if (fragment) fragment = decodeURIComponent(fragment); } catch { /* Literal ID. */ }
-      sections.get(section.index).push({ href, fragment, label: label.trim() });
-    }
-    return { target: href, label: label.trim(), children: buildEntries(subitems || []) };
-  });
-  const chapters = nav.toc?.length ? nav.toc : book.spine.spineItems.filter((s) => s.linear)
-    .map((s) => ({ href: s.href, label: "第 " + (s.index + 1) + " 节" }));
-  showContents(buildEntries(chapters), (href) => rendition.display(href).catch(() => failure(s)));
   const saved = s.startAnchor?.cfi || progress(s.key);
   try {
     await rendition.display(saved || undefined);
@@ -151,6 +148,8 @@ async function displayEPUB(s, bytes) {
     await rendition.display();
   }
   if (current !== s) return;
+  opened = true;
+  showContents(entries, (href) => rendition.display(href).catch(chapterFailure));
   const recorder = readerNotes(s, () => {
     const start = rendition.location?.start;
     const index = start?.index ?? 0;

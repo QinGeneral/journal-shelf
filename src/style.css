@@ -626,6 +626,12 @@ body.reading {
   padding: 24px;
   background: var(--paper);
 }
+#reader-status.chapter-notice {
+  inset: auto 12px 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
 @media (max-width: 720px) {
   .mast-inner {
     gap: 14px;
