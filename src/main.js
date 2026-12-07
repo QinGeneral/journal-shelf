@@ -1,5 +1,6 @@
 import "./style.css";
 import { openReader, closeReader } from "./reader.js";
+import { dismissContents } from "./reader-toc.js";
 
 const main = document.querySelector("#main");
 const picker = document.querySelector("#local-file");
@@ -316,7 +317,7 @@ document.querySelector("#reader-close").onclick = () => {
 };
 document.querySelector("#reader").addEventListener("cancel", (event) => {
   event.preventDefault();
-  document.querySelector("#reader-close").click();
+  if (!dismissContents()) document.querySelector("#reader-close").click();
 });
 window.addEventListener("hashchange", route);
 route();

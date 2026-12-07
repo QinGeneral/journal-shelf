@@ -1,5 +1,6 @@
 import { EventBus, PDFViewer } from "pdfjs-dist/web/pdf_viewer.mjs";
 import "pdfjs-dist/web/pdf_viewer.css";
+import { showContents, markCurrent } from "./reader-toc.js";
 
 // Earlier releases saved the page number alone. New positions also retain the
 // viewport's top edge in PDF coordinates, independent of the screen width.
@@ -15,7 +16,7 @@ function savedLocation(value, count) {
   return { page, top: location?.top };
 }
 
-export function mountPDFScroll({ doc, view, toc, position, session, saved, save, ready, failed }) {
+export function mountPDFScroll({ doc, view, position, session, saved, save, ready, failed }) {
   const pages = document.createElement("div");
   pages.className = "pdfViewer";
   view.replaceChildren(pages);
@@ -41,17 +42,18 @@ export function mountPDFScroll({ doc, view, toc, position, session, saved, save,
     } else {
       viewer.currentPageNumber = target.page;
     }
-    for (let n = 1; n <= doc.numPages; n++) toc.add(new Option("第 " + n + " 页", n));
-    toc.setAttribute("aria-label", "跳转至页码");
-    toc.onchange = () => { viewer.currentPageNumber = Number(toc.value); };
-    toc.hidden = false;
+    const pages = Array.from({ length: doc.numPages }, (_, index) => ({
+      label: "第 " + (index + 1) + " 页",
+      target: String(index + 1),
+    }));
+    showContents(pages, (page) => { viewer.currentPageNumber = Number(page); });
     viewer.update();
   });
   bus.on("updateviewarea", ({ location }) => {
     if (session.abort.signal.aborted) return;
     const page = viewer.currentPageNumber;
     position.textContent = page + " / " + doc.numPages;
-    toc.value = String(page);
+    markCurrent(String(page));
     save(JSON.stringify({ page: location.pageNumber, top: location.top }));
   });
   bus.on("pagerendered", ({ error }) => { if (error) failed(); else ready(); });

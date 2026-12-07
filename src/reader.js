@@ -1,9 +1,10 @@
+import { resetContents, showContents, markCurrent } from "./reader-toc.js";
+
 const byId = (id) => document.getElementById(id);
 const dialog = byId("reader"),
   view = byId("reader-view"),
   status = byId("reader-status");
-const toc = byId("toc"),
-  position = byId("position");
+const position = byId("position");
 let current;
 function progress(key, value) {
   try {
@@ -28,7 +29,10 @@ function dispose() {
 }
 export function closeReader() {
   dispose();
-  if (dialog.open) dialog.close();
+  if (dialog.open) {
+    dialog.close();
+    resetContents();
+  }
   document.body.classList.remove("reading");
   view.replaceChildren();
 }
@@ -65,7 +69,7 @@ async function displayPDF(s, bytes) {
   const { mountPDFScroll } = await import("./pdf-scroll.js");
   if (current !== s) return;
   mountPDFScroll({
-    doc, view, toc, position, session: s,
+    doc, view, position, session: s,
     saved: progress(s.key),
     save: (value) => progress(s.key, value),
     ready: () => { if (current === s) message(""); },
@@ -99,29 +103,41 @@ async function displayEPUB(s, bytes) {
     // next user scroll load adjacent sections even if it reaches the edge.
     rendition.manager.ignore = false;
   });
+  const sections = new Map();
   rendition.on("relocated", (loc) => {
     if (current !== s) return;
     position.textContent = "第 " + (loc.start.index + 1) + " / " + book.spine.length + " 节";
     progress(s.key, loc.start.cfi);
-    const chapter = book.navigation.get(loc.start.href);
-    toc.value = chapter?.href || "";
+    const entries = sections.get(loc.start.index) || [];
+    const doc = rendition.getContents().find((c) => c?.sectionIndex === loc.start.index)?.document;
+    const frame = doc?.defaultView?.frameElement;
+    let target;
+    if (frame && entries.length) {
+      const top = view.getBoundingClientRect().top - frame.getBoundingClientRect().top;
+      for (const entry of entries) {
+        const anchor = entry.fragment && doc.getElementById(entry.fragment);
+        if (anchor && anchor.getBoundingClientRect().top > top + 2) break;
+        if (!entry.fragment || anchor) target = entry.href;
+      }
+    }
+    markCurrent(target);
   });
   rendition.on("displayError", () => failure(s));
   const nav = await book.loaded.navigation;
   if (current !== s) return;
-  toc.add(new Option("跳转章节", ""));
-  const add = (entries, indent = "") => {
-    for (const entry of entries) {
-      toc.add(new Option(indent + entry.label.trim(), entry.href));
-      add(entry.subitems || [], indent + "　");
+  const buildEntries = (items) => items.map(({ href, label, subitems }) => {
+    const section = book.spine.get(href);
+    if (section) {
+      if (!sections.has(section.index)) sections.set(section.index, []);
+      let fragment = href.split("#")[1];
+      try { if (fragment) fragment = decodeURIComponent(fragment); } catch { /* Literal ID. */ }
+      sections.get(section.index).push({ href, fragment });
     }
-  };
-  add(nav.toc || []);
-  toc.hidden = toc.length < 2;
-  toc.setAttribute("aria-label", "章节目录");
-  toc.onchange = () => {
-    if (toc.value) rendition.display(toc.value).catch(() => failure(s));
-  };
+    return { target: href, label: label.trim(), children: buildEntries(subitems || []) };
+  });
+  const chapters = nav.toc?.length ? nav.toc : book.spine.spineItems.filter((s) => s.linear)
+    .map((s) => ({ href: s.href, label: "第 " + (s.index + 1) + " 节" }));
+  showContents(buildEntries(chapters), (href) => rendition.display(href).catch(() => failure(s)));
   const saved = progress(s.key);
   try {
     await rendition.display(saved || undefined);
@@ -178,9 +194,7 @@ export async function openReader(item) {
   source.hidden = !item.url;
   if (item.url) source.href = item.url;
   else source.removeAttribute("href");
-  toc.replaceChildren();
-  toc.hidden = true;
-  toc.onchange = null;
+  resetContents(item.format === "pdf" ? "页码目录" : "章节目录");
   position.textContent = "";
   message("正在打开 " + item.format.toUpperCase() + "…");
   if (!dialog.open) dialog.showModal();

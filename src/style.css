@@ -408,8 +408,7 @@ body.reading {
   display: flex;
   flex-direction: column;
 }
-#reader > header,
-.readbar {
+#reader > header {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -434,10 +433,72 @@ body.reading {
 #original {
   text-decoration: underline;
 }
+#toc-toggle {
+  display: none;
+}
+.reader-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+#reader-sidebar {
+  display: flex;
+  flex: 0 0 clamp(215px, 23vw, 300px);
+  flex-direction: column;
+  min-height: 0;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+}
+.toc-heading {
+  padding: 20px 18px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.toc-heading h2 {
+  margin: 0;
+  font: 700 21px/1.3 var(--serif);
+}
+#position {
+  color: #585a57;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#toc, #toc ul {
+  margin: 0;
+  list-style: none;
+}
+#toc {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px 10px max(16px, env(safe-area-inset-bottom));
+}
+#toc ul {
+  padding-left: 12px;
+  margin-left: 8px;
+  border-left: 1px solid #dad6ce;
+}
+#toc button {
+  width: 100%;
+  min-height: 38px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.45;
+  border: 0;
+  border-left: 3px solid transparent;
+  padding: 8px 10px;
+}
+#toc button[aria-current] {
+  background: #f1e8dc;
+  border-left-color: var(--rust);
+  color: var(--rust);
+  font-weight: 650;
+}
 .reading-stage {
   position: relative;
   flex: 1;
   min-height: 0;
+  min-width: 0;
   display: flex;
 }
 .reading-stage:has(.pdf) {
@@ -479,21 +540,6 @@ body.reading {
   text-align: center;
   padding: 24px;
   background: var(--paper);
-}
-.readbar {
-  border-bottom: 0;
-  border-top: 1px solid var(--line);
-  justify-content: center;
-}
-.readbar select {
-  font-size: 14px;
-  max-width: min(62vw, 320px);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  height: 34px;
-}
-.readbar span {
-  font-size: 14px;
 }
 @media (max-width: 720px) {
   .mast-inner {
@@ -581,13 +627,22 @@ body.reading {
     flex-direction: column;
     gap: 8px;
   }
-  .readbar {
-    gap: 6px;
-    padding: 8px;
+  #reader > header { gap: 8px; padding-inline: 10px; }
+  #reader header button { padding: 9px; }
+  #toc-toggle { display: inline-block; }
+  #reader-sidebar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(82%, 320px);
+    z-index: 2;
+    box-shadow: 4px 0 18px #202c4126;
   }
-  .readbar span,
-  .readbar select {
-    font-size: 12px;
+  #toc button { min-height: 44px; }
+  #toc-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #202c4155;
   }
   .title-block h1 {
     font-size: 38px;

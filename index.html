@@ -31,19 +31,26 @@
       <a href="#">刊架 / Folio</a
       ><a href="https://github.com/QinGeneral/journal-shelf">GitHub ↗</a>
     </footer>
-    <dialog id="reader">
+    <dialog id="reader" aria-labelledby="reader-title">
       <header>
-        <button id="reader-close">返回书架</button
+        <button id="toc-toggle" aria-controls="reader-sidebar" aria-expanded="false">目录</button
+        ><button id="reader-close">返回书架</button
         ><strong id="reader-title"></strong
         ><a id="original" target="_blank" rel="noopener noreferrer">来源 ↗</a>
       </header>
-      <section class="reading-stage">
-        <div id="reader-view"></div>
-        <div id="reader-status" role="status"></div>
-      </section>
-      <div class="readbar">
-        <span id="position"></span>
-        <select id="toc" aria-label="章节目录" hidden></select>
+      <div class="reader-layout">
+        <aside id="reader-sidebar" aria-labelledby="toc-title">
+          <div class="toc-heading">
+            <h2 id="toc-title">章节目录</h2>
+            <span id="position"></span>
+          </div>
+          <ul id="toc" aria-labelledby="toc-title"></ul>
+        </aside>
+        <div id="toc-shade" aria-hidden="true" hidden></div>
+        <section class="reading-stage" aria-label="期刊正文">
+          <div id="reader-view"></div>
+          <div id="reader-status" role="status"></div>
+        </section>
       </div>
     </dialog>
     <script type="module" src="./src/main.js"></script>
