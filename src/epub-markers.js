@@ -22,15 +22,19 @@ export function epubMarkers(book, rendition) {
   const sections = new Map();
   function paint(view) {
     if (!view.contents?.document) return;
-    const wanted = new Set();
-    for (const cfi of sections.get(view.index) || []) {
-      for (const fragment of textFragments(view.contents, cfi)) wanted.add(fragment);
+    const wanted = new Map();
+    for (const note of sections.get(view.index) || []) {
+      for (const fragment of textFragments(view.contents, note.anchor.cfi)) {
+        if (!wanted.has(fragment)) wanted.set(fragment, []);
+        wanted.get(fragment).push(note.id);
+      }
     }
     for (const [key, mark] of Object.entries(view.highlights)) {
       if (mark.element.classList.contains("folio-marker") && !wanted.has(key)) view.unhighlight(key);
     }
-    for (const key of wanted) {
+    for (const [key, ids] of wanted) {
       if (!view.highlights[key]) view.highlight(key, {}, undefined, "folio-marker");
+      view.highlights[key].element.dataset.noteIds = ids.join(" ");
     }
   }
   rendition.on("rendered", (_section, view) => paint(view));
@@ -40,8 +44,8 @@ export function epubMarkers(book, rendition) {
       if (!note.quote) continue;
       const section = book.spine.get(note.anchor.cfi);
       if (!section) continue;
-      if (!sections.has(section.index)) sections.set(section.index, new Set());
-      sections.get(section.index).add(note.anchor.cfi);
+      if (!sections.has(section.index)) sections.set(section.index, []);
+      sections.get(section.index).push(note);
     }
     rendition.views().forEach(paint);
   };

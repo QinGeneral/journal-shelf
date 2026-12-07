@@ -28,6 +28,24 @@ export function removeNote(id) {
   localStorage.removeItem(prefix + id);
 }
 
+export function sameExcerpt(note, selection) {
+  if (!selection?.quote || note.quote !== selection.quote) return false;
+  const a = note.anchor, b = selection.anchor;
+  if (a.cfi || b.cfi) return a.cfi === b.cfi;
+  if (!a.marks?.length || a.marks.length !== b.marks?.length) return false;
+  return a.marks.every((part, i) => {
+    const other = b.marks[i];
+    if (part.page !== other.page) return false;
+    if (part.start !== undefined && other.start !== undefined) {
+      return part.start === other.start && part.end === other.end;
+    }
+    // Older PDF notes only have page-relative rectangles. Allow for subpixel
+    // rounding when the same words are selected at a different reading width.
+    const near = (rect, next) => rect?.every((v, k) => Math.abs(v - next[k]) < 0.0015);
+    return near(part.rects[0], other.rects[0]) && near(part.rects.at(-1), other.rects.at(-1));
+  });
+}
+
 export function notesChangedInOtherTab(event) {
   return event.key === null || event.key.startsWith(prefix);
 }

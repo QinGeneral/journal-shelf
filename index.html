@@ -45,6 +45,7 @@
           <div class="toc-heading">
             <h2 id="toc-title">章节目录</h2>
             <span id="position"></span>
+            <button id="issue-notes" hidden>本期笔记</button>
           </div>
           <ul id="toc" aria-labelledby="toc-title"></ul>
         </aside>
@@ -55,7 +56,12 @@
           <div id="selection-tools" role="group" aria-label="选中文字工具" hidden>
             <button id="underline-selection">划线</button>
             <button id="annotate-selection">记笔记</button>
+            <button id="delete-selection" hidden>删除</button>
           </div>
+          <section id="mark-actions" aria-labelledby="mark-title" hidden>
+            <header><h3 id="mark-title">选中的标记</h3><button id="close-marks" aria-label="关闭标记列表">关闭</button></header>
+            <ul id="mark-list"></ul>
+          </section>
           <output id="note-feedback" aria-live="polite"></output>
         </section>
       </div>

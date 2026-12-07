@@ -1,5 +1,5 @@
 import { resetContents, showContents, markCurrent } from "./reader-toc.js";
-import { readerNotes } from "./reader-notes.js";
+import { marksAtPoint, readerNotes } from "./reader-notes.js";
 import { epubMarkers } from "./epub-markers.js";
 
 const byId = (id) => document.getElementById(id);
@@ -79,26 +79,29 @@ async function displayPDF(s, bytes) {
   });
 }
 async function displayEPUB(s, bytes) {
-  const { default: ePub } = await import("epubjs");
+  const [{ default: ePub }, { default: VerticalReader }] = await Promise.all([
+    import("epubjs"), import("./epub-scroll.js"),
+  ]);
   if (current !== s) return;
   const book = ePub();
   s.book = book;
   await book.open(bytes, "binary");
   if (current !== s) return;
+  // Include reading styles in each chapter before its first height measurement.
+  book.spine.hooks.content.register((doc) => {
+    const style = doc.createElementNS("http://www.w3.org/1999/xhtml", "style");
+    style.textContent = "body{color:#222b35}body,p{line-height:1.65}img{max-width:100%}";
+    doc.querySelector("head")?.appendChild(style);
+  });
   const rendition = book.renderTo(view, {
     width: "100%",
     height: "100%",
-    manager: "continuous",
+    manager: VerticalReader,
     flow: "scrolled-continuous",
     axis: "vertical",
     spread: "none",
     allowScriptedContent: false,
     allowPopups: false,
-  });
-  rendition.themes.default({
-    body: { color: "#222b35", "line-height": "1.65" },
-    p: { "line-height": "1.65" },
-    img: { "max-width": "100%" },
   });
   rendition.on("displayed", () => {
     // epub.js can mark a no-op scroll to the current offset as silent. Let the
@@ -167,6 +170,11 @@ async function displayEPUB(s, bytes) {
         if (!entry.fragment || element) label = entry.label;
       }
       return { location: label, anchor: { cfi: contents.cfiFromRange(range) } };
+    }, (event) => {
+      const frame = contents.document.defaultView.frameElement;
+      if (!frame?.parentElement) return;
+      const bounds = frame.getBoundingClientRect();
+      return marksAtPoint(frame.parentElement, bounds.left + event.clientX, bounds.top + event.clientY);
     });
   };
   rendition.hooks.content.register(watch);

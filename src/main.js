@@ -1,6 +1,7 @@
 import "./style.css";
 import { openReader, closeReader } from "./reader.js";
 import { dismissContents } from "./reader-toc.js";
+import { dismissMarkList } from "./reader-notes.js";
 import { getNote, noteRoute, notesChangedInOtherTab, readAnchor } from "./notes.js";
 import { showNotebook } from "./notebook.js";
 
@@ -351,7 +352,7 @@ document.querySelector("#reader-close").onclick = () => {
 };
 document.querySelector("#reader").addEventListener("cancel", (event) => {
   event.preventDefault();
-  if (!dismissContents()) document.querySelector("#reader-close").click();
+  if (!dismissMarkList() && !dismissContents()) document.querySelector("#reader-close").click();
 });
 window.addEventListener("hashchange", route);
 window.addEventListener("storage", (event) => {

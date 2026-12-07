@@ -517,6 +517,21 @@ body.reading {
   box-shadow: 0 3px 12px #202c4130;
 }
 #selection-tools { display: flex; padding: 4px; }
+#issue-notes { display: block; margin-top: 6px; padding: 3px 0; border: 0; color: var(--rust); font-size: 14px; }
+#mark-actions {
+  position: absolute; z-index: 3; bottom: max(16px, env(safe-area-inset-bottom)); left: 50%;
+  transform: translateX(-50%); width: min(420px, 94%); max-height: 48%;
+  display: flex; flex-direction: column; background: var(--paper);
+  border: 1px solid var(--line); border-radius: 5px; box-shadow: 0 4px 20px #202c4129;
+}
+#mark-actions header, #mark-list li { display: flex; align-items: center; gap: 12px; padding: 8px 14px; }
+#mark-actions h3 { flex: 1; font: 600 16px var(--serif); margin: 0; }
+#mark-actions button { flex: none; padding: 7px; font-size: 14px; }
+#mark-list { overflow: auto; overscroll-behavior: contain; list-style: none; margin: 0; padding: 0; }
+#mark-list li { border-top: 1px solid var(--line); align-items: flex-start; }
+#mark-list li > div { flex: 1; min-width: 0; }
+#mark-list p { margin: 3px 0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#mark-list small { color: #595d60; }
 #selection-tools button { color: white; border: 0; min-height: 40px; white-space: nowrap; }
 #selection-tools button:hover { background: #3d4a60; }
 #note-feedback { pointer-events: none; }
@@ -593,6 +608,8 @@ body.reading {
 }
 #reader-view .epub-container {
   overscroll-behavior: contain;
+  /* epub.js compensates when preceding sections are inserted or removed. */
+  overflow-anchor: none;
 }
 #reader-status {
   position: absolute;

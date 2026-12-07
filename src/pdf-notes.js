@@ -1,4 +1,4 @@
-import { readerNotes } from "./reader-notes.js";
+import { marksAtPoint, readerNotes } from "./reader-notes.js";
 
 function pageLabel(first, last = first) {
   return first === last ? "第 " + first + " 页" : "第 " + first + "–" + last + " 页";
@@ -18,7 +18,10 @@ function selectionAnchor(range, view, viewer) {
     if (!bounds.width || !bounds.height) continue;
     const walker = document.createTreeWalker(layer, NodeFilter.SHOW_TEXT);
     const rects = [];
+    let offset = 0, start, end;
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const from = offset;
+      offset += node.length;
       if (!range.intersectsNode(node)) continue;
       const part = document.createRange();
       part.selectNodeContents(node);
@@ -30,13 +33,15 @@ function selectionAnchor(range, view, viewer) {
         const rect = [(r.left - bounds.left) / bounds.width, (r.top - bounds.top) / bounds.height,
           r.width / bounds.width, r.height / bounds.height].map((v) => Number(v.toFixed(5)));
         rects.push(rect);
+        start ??= from + part.startOffset;
+        end = from + part.endOffset;
         if (top === undefined) {
           const viewport = viewer.getPageView(number - 1).viewport;
           top = Math.round(viewport.convertToPdfPoint(rect[0] * viewport.width, rect[1] * viewport.height)[1]);
         }
       }
     }
-    if (rects.length) marks.push({ page: number, rects });
+    if (rects.length) marks.push({ page: number, rects, start, end });
   }
   if (!marks.length) return null;
   return { location: pageLabel(marks[0].page, marks.at(-1).page), anchor: { page: marks[0].page, top, marks } };
@@ -52,8 +57,9 @@ export function installPDFNotes(session, viewer, view, bus, position) {
     const overlay = document.createElement("div");
     overlay.className = "pdf-markers";
     overlay.setAttribute("aria-hidden", "true");
-    for (const [left, top, width, height] of rects) {
+    for (const { rect: [left, top, width, height], id } of rects) {
       const line = document.createElement("i");
+      line.dataset.noteIds = id;
       Object.assign(line.style, {
         left: left * 100 + "%", top: top * 100 + "%",
         width: width * 100 + "%", height: height * 100 + "%",
@@ -70,11 +76,14 @@ export function installPDFNotes(session, viewer, view, bus, position) {
     for (const note of notes) {
       for (const { page, rects } of note.anchor.marks || []) {
         if (!byPage.has(page)) byPage.set(page, []);
-        for (const rect of rects) byPage.get(page).push(rect);
+        for (const rect of rects) byPage.get(page).push({ rect, id: note.id });
       }
     }
     view.querySelectorAll(".page[data-loaded]").forEach(draw);
   });
   bus.on("pagerendered", ({ source }) => { if (!session.abort.signal.aborted) draw(source.div); });
-  recorder.watch(document, (range) => selectionAnchor(range, view, viewer));
+  recorder.watch(document, (range) => selectionAnchor(range, view, viewer), (event) => {
+    const page = event.target.closest(".page");
+    return page && marksAtPoint(page, event.clientX, event.clientY);
+  }, view);
 }
