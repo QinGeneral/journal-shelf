@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import quote
 from backfiles import extend
 from issue_titles import apply_titles
+from issue_duplicates import mark_duplicate_editions
 from preview_editions import extend as add_preview_editions
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -140,6 +141,7 @@ add("mit-corpus","mit","","历史科技文章 · 英文语料","英文","mitdata
 extend(issues, sources, tree_at, blob_by_url)
 add_preview_editions(publications, sources, issues)
 apply_titles(publications, issues)
+mark_duplicate_editions(issues)
 if len(set(i["id"] for i in issues)) != len(issues):
     raise ValueError("Duplicate issue IDs")
 for issue in issues:

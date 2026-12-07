@@ -17,6 +17,7 @@ const library = await fetch("./catalog.json")
 const pubs = new Map(library?.publications.map((p) => [p.id, p]));
 const sources = new Map(library?.sources.map((s) => [s.id, s]));
 const issues = new Map(library?.issues.map((i) => [i.id, i]));
+const shelfIssues = library?.issues.filter((issue) => !issue.duplicateOf) || [];
 const latestIssues = new Map();
 const chronology = new Intl.Collator("zh-CN", { numeric: true });
 function compareIssues(a, b) {
@@ -25,7 +26,7 @@ function compareIssues(a, b) {
   return chronology.compare(dateB, dateA) || Number(b.lang === "英文") - Number(a.lang === "英文") ||
     a.title.localeCompare(b.title, "zh-CN");
 }
-for (const issue of library?.issues || []) {
+for (const issue of shelfIssues) {
   if (!Object.keys(issue.files).length) continue;
   const previous = latestIssues.get(issue.pub);
   if (!previous || compareIssues(issue, previous) < 0) latestIssues.set(issue.pub, issue);
@@ -52,13 +53,13 @@ const outgoing = (url, text) =>
   " ↗</a>";
 const readLink = (i, fmt, text) =>
   '<a class="read-link" href="#read/' +
-  encodeURIComponent(i.id) +
+  encodeURIComponent(i.formatEditions?.[fmt] || i.id) +
   "/" +
   fmt +
   '">' +
   escape(text || fmt.toUpperCase()) +
   "</a>";
-const formats = (i) => Object.keys(i.files);
+const formats = (i) => [...Object.keys(i.files), ...Object.keys(i.formatEditions || {})];
 const langOptions = ["全部", "英文", "中文", "中英双语"];
 function controls(compact = false) {
   const select = (id, name, values, current) =>
@@ -145,7 +146,8 @@ function journalBlock(p, items) {
 }
 function issueCard(i) {
   const image = coverImage(i, "issue-cover");
-  const primaryFormat = i.files.epub ? "epub" : i.files.pdf ? "pdf" : null;
+  const available = formats(i);
+  const primaryFormat = available.includes("epub") ? "epub" : available.includes("pdf") ? "pdf" : null;
   const page = primaryFormat ? "#read/" + encodeURIComponent(i.id) + "/" + primaryFormat : escape(i.url);
   const external = primaryFormat ? "" : ' target="_blank" rel="noopener noreferrer"';
   const cover = image
@@ -191,7 +193,7 @@ function shelf() {
     controls() +
     '<div id="results"></div>';
   const render = () => {
-    const all = library.issues.filter(matching);
+    const all = shelfIssues.filter(matching);
     const cards = library.publications
       .map((p) => [p, all.filter((i) => i.pub === p.id)])
       .filter(([, a]) => a.length);
@@ -215,7 +217,7 @@ function showPub(p) {
     controls(true) +
     '<div id="results"></div>';
   const render = () => {
-    const rows = library.issues
+    const rows = shelfIssues
       .filter((i) => i.pub === p.id && matching(i))
       .sort(compareIssues);
     const limit = 24,

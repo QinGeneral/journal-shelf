@@ -1096,7 +1096,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.01.03/TheEconomist.2026.01.03.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.01.03/TheEconomist.2026.01.03.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-01-03-issue"
   },
   {
    "id": "english-economist-2026-01-10-issue",
@@ -1108,7 +1109,8 @@
    "url": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.01.10/TheEconomist.2026.01.10.epub",
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.01.10/TheEconomist.2026.01.10.epub"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-01-10-issue"
   },
   {
    "id": "english-economist-2026-01-17-issue",
@@ -1121,7 +1123,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.01.17/TheEconomist.2026.01.17.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.01.17/TheEconomist.2026.01.17.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-01-17-issue"
   },
   {
    "id": "english-economist-2026-01-24-issue",
@@ -1135,7 +1138,8 @@
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.01.24/TheEconomist.2026.01.24.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.01.24/TheEconomist.2026.01.24.pdf"
    },
-   "titleSource": "https://github.com/jingking/The-Economist-Audio-List/blob/3f4511ebf7248362e58119269f0baf63973b0dd4/searchEditions2026.json"
+   "titleSource": "https://github.com/jingking/The-Economist-Audio-List/blob/3f4511ebf7248362e58119269f0baf63973b0dd4/searchEditions2026.json",
+   "duplicateOf": "weekly-economist-2026-01-24-issue"
   },
   {
    "id": "english-economist-2026-01-31-issue",
@@ -1147,7 +1151,8 @@
    "url": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.01.31/TheEconomist.2026.01.31.epub",
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.01.31/TheEconomist.2026.01.31.epub"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-01-31-issue"
   },
   {
    "id": "english-economist-2026-02-07-issue",
@@ -1160,7 +1165,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.02.07/TheEconomist.2026.02.07.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.02.07/TheEconomist.2026.02.07.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-02-07-issue"
   },
   {
    "id": "english-economist-2026-02-14-issue",
@@ -1173,7 +1179,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.02.14/TheEconomist.2026.02.14.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.02.14/TheEconomist.2026.02.14.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-02-14-issue"
   },
   {
    "id": "english-economist-2026-02-21-issue",
@@ -1186,7 +1193,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.02.21/TheEconomist.2026.02.21.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.02.21/TheEconomist.2026.02.21.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-02-21-issue"
   },
   {
    "id": "english-economist-2026-02-28-issue",
@@ -1199,7 +1207,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.02.28/TheEconomist.2026.02.28.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.02.28/TheEconomist.2026.02.28.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-02-28-issue"
   },
   {
    "id": "english-economist-2026-03-07-issue",
@@ -1212,7 +1221,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.03.07/TheEconomist.2026.03.07.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.03.07/TheEconomist.2026.03.07.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-03-07-issue"
   },
   {
    "id": "english-economist-2026-03-14-issue",
@@ -1225,7 +1235,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.03.14/TheEconomist.2026.03.14.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.03.14/TheEconomist.2026.03.14.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-03-14-issue"
   },
   {
    "id": "english-economist-2026-03-21-issue",
@@ -1237,7 +1248,8 @@
    "url": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.03.21/TheEconomist.2026.03.21.epub",
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.03.21/TheEconomist.2026.03.21.epub"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-03-21-issue"
   },
   {
    "id": "english-economist-2026-03-28-issue",
@@ -1250,7 +1262,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.03.28/TheEconomist.2026.03.28.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.03.28/TheEconomist.2026.03.28.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-03-28-issue"
   },
   {
    "id": "english-economist-2026-04-04-issue",
@@ -1263,7 +1276,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.04.04/TheEconomist.2026.04.04.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.04.04/TheEconomist.2026.04.04.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-04-04-issue"
   },
   {
    "id": "english-economist-2026-04-11-issue",
@@ -1276,7 +1290,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.04.11/TheEconomist.2026.04.11.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.04.11/TheEconomist.2026.04.11.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-04-11-issue"
   },
   {
    "id": "english-economist-2026-04-18-issue",
@@ -1289,7 +1304,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.04.18/TheEconomist.2026.04.18.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.04.18/TheEconomist.2026.04.18.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-04-18-issue"
   },
   {
    "id": "english-economist-2026-04-25-issue",
@@ -1301,7 +1317,8 @@
    "url": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.04.25/TheEconomist.2026.04.25.epub",
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.04.25/TheEconomist.2026.04.25.epub"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-04-25-issue"
   },
   {
    "id": "english-economist-2026-05-02-issue",
@@ -1314,7 +1331,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.05.02/TheEconomist.2026.05.02.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.05.02/TheEconomist.2026.05.02.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-05-02-issue"
   },
   {
    "id": "english-economist-2026-05-09-issue",
@@ -1327,7 +1345,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.05.09/TheEconomist.2026.05.09.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.05.09/TheEconomist.2026.05.09.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-05-09-issue"
   },
   {
    "id": "english-economist-2026-05-16-issue",
@@ -1340,7 +1359,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.05.16/TheEconomist.2026.05.16.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.05.16/TheEconomist.2026.05.16.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-05-16-issue"
   },
   {
    "id": "english-economist-2026-05-23-issue",
@@ -1353,7 +1373,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.05.23/TheEconomist.2026.05.23.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.05.23/TheEconomist.2026.05.23.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-05-23-issue"
   },
   {
    "id": "english-economist-2026-05-30-issue",
@@ -1365,7 +1386,8 @@
    "url": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.05.30/TheEconomist.2026.05.30.epub",
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.05.30/TheEconomist.2026.05.30.epub"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-05-30-issue"
   },
   {
    "id": "english-economist-2026-06-06-issue",
@@ -1378,7 +1400,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.06.06/TheEconomist.2026.06.06.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.06.06/TheEconomist.2026.06.06.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-06-06-issue"
   },
   {
    "id": "english-economist-2026-06-13-issue",
@@ -1391,7 +1414,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.06.13/TheEconomist.2026.06.13.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.06.13/TheEconomist.2026.06.13.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-06-13-issue"
   },
   {
    "id": "english-economist-2026-06-20-issue",
@@ -1404,7 +1428,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.06.20/TheEconomist.2026.06.20.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.06.20/TheEconomist.2026.06.20.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-06-20-issue"
   },
   {
    "id": "english-economist-2026-06-27-issue",
@@ -1416,7 +1441,8 @@
    "url": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.06.27/TheEconomist.2026.06.27.epub",
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.06.27/TheEconomist.2026.06.27.epub"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-06-27-issue"
   },
   {
    "id": "english-economist-2026-07-04-issue",
@@ -1430,7 +1456,8 @@
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.04/TheEconomist.2026.07.04.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.04/TheEconomist.2026.07.04.pdf"
    },
-   "titleSource": "https://github.com/jingking/The-Economist-Audio-List/blob/3f4511ebf7248362e58119269f0baf63973b0dd4/searchEditions2026.json"
+   "titleSource": "https://github.com/jingking/The-Economist-Audio-List/blob/3f4511ebf7248362e58119269f0baf63973b0dd4/searchEditions2026.json",
+   "duplicateOf": "weekly-economist-2026-07-04-issue"
   },
   {
    "id": "english-economist-2026-07-11-issue",
@@ -1442,7 +1469,8 @@
    "url": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.11/TheEconomist.2026.07.11.epub",
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.11/TheEconomist.2026.07.11.epub"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-07-11-issue"
   },
   {
    "id": "english-economist-2026-07-18-issue",
@@ -1455,7 +1483,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.18/TheEconomist.2026.07.18.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.18/TheEconomist.2026.07.18.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-07-18-issue"
   },
   {
    "id": "english-economist-2026-07-25-issue",
@@ -1468,7 +1497,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.25/TheEconomist.2026.07.25.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.25/TheEconomist.2026.07.25.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-07-25-issue"
   },
   {
    "id": "english-economist-2026-08-01-issue",
@@ -1481,7 +1511,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.01/TheEconomist.2026.08.01.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.01/TheEconomist.2026.08.01.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-08-01-issue"
   },
   {
    "id": "english-economist-2026-08-08-issue",
@@ -1494,7 +1525,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.08/TheEconomist.2026.08.08.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.08/TheEconomist.2026.08.08.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-08-08-issue"
   },
   {
    "id": "english-economist-2026-08-15-issue",
@@ -1507,7 +1539,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.15/TheEconomist.2026.08.15.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.15/TheEconomist.2026.08.15.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-08-15-issue"
   },
   {
    "id": "english-economist-2026-08-22-issue",
@@ -1520,7 +1553,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.22/TheEconomist.2026.08.22.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.22/TheEconomist.2026.08.22.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-08-22-issue"
   },
   {
    "id": "english-economist-2026-08-29-issue",
@@ -1533,7 +1567,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.29/TheEconomist.2026.08.29.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.29/TheEconomist.2026.08.29.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-08-29-issue"
   },
   {
    "id": "english-economist-2026-09-05-issue",
@@ -1546,7 +1581,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.05/TheEconomist.2026.09.05.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.05/TheEconomist.2026.09.05.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-09-05-issue"
   },
   {
    "id": "english-economist-2026-09-12-issue",
@@ -1558,7 +1594,8 @@
    "url": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.12/TheEconomist.2026.09.12.epub",
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.12/TheEconomist.2026.09.12.epub"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-09-12-issue"
   },
   {
    "id": "english-economist-2026-09-19-issue",
@@ -1571,7 +1608,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.19/TheEconomist.2026.09.19.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.19/TheEconomist.2026.09.19.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-09-19-issue"
   },
   {
    "id": "english-economist-2026-09-26-issue",
@@ -1584,7 +1622,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.26/TheEconomist.2026.09.26.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.26/TheEconomist.2026.09.26.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-09-26-issue"
   },
   {
    "id": "english-economist-2026-10-03-issue",
@@ -1596,7 +1635,8 @@
    "url": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.03/TheEconomist.2026.10.03.epub",
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.03/TheEconomist.2026.10.03.epub"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-10-03-issue"
   },
   {
    "id": "english-economist-2026-10-10-issue",
@@ -1609,7 +1649,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.10/TheEconomist.2026.10.10.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.10/TheEconomist.2026.10.10.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-10-10-issue"
   },
   {
    "id": "english-economist-2026-10-17-issue",
@@ -1621,7 +1662,8 @@
    "url": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.17/TheEconomist.2026.10.17.epub",
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.17/TheEconomist.2026.10.17.epub"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-10-17-issue"
   },
   {
    "id": "english-economist-2026-10-24-issue",
@@ -1634,7 +1676,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.24/TheEconomist.2026.10.24.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.24/TheEconomist.2026.10.24.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-10-24-issue"
   },
   {
    "id": "english-economist-2026-10-31-issue",
@@ -1646,7 +1689,8 @@
    "url": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.31/TheEconomist.2026.10.31.epub",
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.31/TheEconomist.2026.10.31.epub"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-10-31-issue"
   },
   {
    "id": "english-economist-2026-11-07-issue",
@@ -1660,7 +1704,8 @@
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.11.07/TheEconomist.2026.11.07.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.11.07/TheEconomist.2026.11.07.pdf"
    },
-   "titleSource": "https://shows.acast.com/the-economist-weekly-edition/episodes/weekly-edition-nov-7th-2026"
+   "titleSource": "https://shows.acast.com/the-economist-weekly-edition/episodes/weekly-edition-nov-7th-2026",
+   "duplicateOf": "weekly-economist-2026-11-07-issue"
   },
   {
    "id": "english-economist-2026-11-14-issue",
@@ -1673,7 +1718,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.11.14/TheEconomist.2026.11.14.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.11.14/TheEconomist.2026.11.14.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-11-14-issue"
   },
   {
    "id": "english-economist-2026-11-21-issue",
@@ -1686,7 +1732,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.11.21/TheEconomist.2026.11.21.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.11.21/TheEconomist.2026.11.21.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-11-21-issue"
   },
   {
    "id": "english-economist-2026-11-28-issue",
@@ -1699,7 +1746,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.11.28/TheEconomist.2026.11.28.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.11.28/TheEconomist.2026.11.28.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-11-28-issue"
   },
   {
    "id": "english-economist-2026-12-05-issue",
@@ -1712,7 +1760,8 @@
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.12.05/TheEconomist.2026.12.05.epub",
     "pdf": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.12.05/TheEconomist.2026.12.05.pdf"
-   }
+   },
+   "duplicateOf": "weekly-economist-2026-12-05-issue"
   },
   {
    "id": "english-newyorker-2026-01-05-issue",
@@ -2486,7 +2535,8 @@
    "url": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/05_wired/2026.08.02/wired_2026.08.02.epub",
    "files": {
     "epub": "https://raw.githubusercontent.com/hehonghui/awesome-english-ebooks/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/05_wired/2026.08.02/wired_2026.08.02.epub"
-   }
+   },
+   "duplicateOf": "english-wired-2026-09-02-issue"
   },
   {
    "id": "english-wired-2026-09-02-issue",
@@ -2597,7 +2647,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-06-26/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.06.27/TheEconomist.2026.06.27.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.06.27/TheEconomist.2026.06.27.epub",
+   "duplicateOf": "translated-economist-2026-06-26-issue"
   },
   {
    "id": "translated-economist-2026-06-26-issue",
@@ -2627,7 +2678,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-07-03/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.04/TheEconomist.2026.07.04.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.04/TheEconomist.2026.07.04.epub",
+   "duplicateOf": "translated-economist-2026-07-03-issue"
   },
   {
    "id": "translated-economist-2026-07-03-issue",
@@ -2657,7 +2709,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-07-10/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.11/TheEconomist.2026.07.11.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.11/TheEconomist.2026.07.11.epub",
+   "duplicateOf": "translated-economist-2026-07-10-issue"
   },
   {
    "id": "translated-economist-2026-07-10-issue",
@@ -2687,7 +2740,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-07-17/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.18/TheEconomist.2026.07.18.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.18/TheEconomist.2026.07.18.epub",
+   "duplicateOf": "translated-economist-2026-07-17-issue"
   },
   {
    "id": "translated-economist-2026-07-17-issue",
@@ -2717,7 +2771,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-07-24/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.25/TheEconomist.2026.07.25.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.07.25/TheEconomist.2026.07.25.epub",
+   "duplicateOf": "translated-economist-2026-07-24-issue"
   },
   {
    "id": "translated-economist-2026-07-24-issue",
@@ -2747,7 +2802,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-07-31/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.01/TheEconomist.2026.08.01.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.01/TheEconomist.2026.08.01.epub",
+   "duplicateOf": "translated-economist-2026-07-31-issue"
   },
   {
    "id": "translated-economist-2026-07-31-issue",
@@ -2777,7 +2833,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-08-07/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.08/TheEconomist.2026.08.08.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.08/TheEconomist.2026.08.08.epub",
+   "duplicateOf": "translated-economist-2026-08-07-issue"
   },
   {
    "id": "translated-economist-2026-08-07-issue",
@@ -2807,7 +2864,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-08-14/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.15/TheEconomist.2026.08.15.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.15/TheEconomist.2026.08.15.epub",
+   "duplicateOf": "translated-economist-2026-08-14-issue"
   },
   {
    "id": "translated-economist-2026-08-14-issue",
@@ -2837,7 +2895,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-08-21/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.22/TheEconomist.2026.08.22.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.22/TheEconomist.2026.08.22.epub",
+   "duplicateOf": "sample-economist-2026-08-22-zh"
   },
   {
    "id": "translated-economist-2026-08-21-issue",
@@ -2852,7 +2911,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-08-21/full.pdf"
    },
    "edition": "中文全译本",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.22/TheEconomist.2026.08.22.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.22/TheEconomist.2026.08.22.epub",
+   "duplicateOf": "sample-economist-2026-08-22-zh"
   },
   {
    "id": "translated-economist-2026-08-28-digest",
@@ -2867,7 +2927,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-08-28/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.29/TheEconomist.2026.08.29.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.08.29/TheEconomist.2026.08.29.epub",
+   "duplicateOf": "translated-economist-2026-08-28-issue"
   },
   {
    "id": "translated-economist-2026-08-28-issue",
@@ -2897,7 +2958,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-09-04/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.05/TheEconomist.2026.09.05.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.05/TheEconomist.2026.09.05.epub",
+   "duplicateOf": "translated-economist-2026-09-04-issue"
   },
   {
    "id": "translated-economist-2026-09-04-issue",
@@ -2927,7 +2989,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-09-11/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.12/TheEconomist.2026.09.12.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.12/TheEconomist.2026.09.12.epub",
+   "duplicateOf": "sample-economist-2026-09-12-zh"
   },
   {
    "id": "translated-economist-2026-09-11-issue",
@@ -2942,7 +3005,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-09-11/full.pdf"
    },
    "edition": "中文全译本",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.12/TheEconomist.2026.09.12.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.12/TheEconomist.2026.09.12.epub",
+   "duplicateOf": "sample-economist-2026-09-12-zh"
   },
   {
    "id": "translated-economist-2026-09-18-digest",
@@ -2957,7 +3021,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-09-18/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.19/TheEconomist.2026.09.19.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.19/TheEconomist.2026.09.19.epub",
+   "duplicateOf": "translated-economist-2026-09-18-issue"
   },
   {
    "id": "translated-economist-2026-09-18-issue",
@@ -2987,7 +3052,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-09-25/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.26/TheEconomist.2026.09.26.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.09.26/TheEconomist.2026.09.26.epub",
+   "duplicateOf": "translated-economist-2026-09-25-issue"
   },
   {
    "id": "translated-economist-2026-09-25-issue",
@@ -3017,7 +3083,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-10-02/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.03/TheEconomist.2026.10.03.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.03/TheEconomist.2026.10.03.epub",
+   "duplicateOf": "translated-economist-2026-10-02-issue"
   },
   {
    "id": "translated-economist-2026-10-02-issue",
@@ -3047,7 +3114,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-10-09/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.10/TheEconomist.2026.10.10.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.10/TheEconomist.2026.10.10.epub",
+   "duplicateOf": "translated-economist-2026-10-09-issue"
   },
   {
    "id": "translated-economist-2026-10-09-issue",
@@ -3077,7 +3145,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-10-16/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.17/TheEconomist.2026.10.17.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.17/TheEconomist.2026.10.17.epub",
+   "duplicateOf": "translated-economist-2026-10-16-issue"
   },
   {
    "id": "translated-economist-2026-10-16-issue",
@@ -3107,7 +3176,8 @@
     "pdf": "https://raw.githubusercontent.com/sorrow233/economist-zh-archive/7e51bff8ca7fe3fbe889e47423635eed1114cf60/issues/2026-10-23/digest.pdf"
    },
    "edition": "中文简报",
-   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.24/TheEconomist.2026.10.24.epub"
+   "titleSource": "https://github.com/hehonghui/awesome-english-ebooks/blob/e2f428a1283d4839e19a9d08bcc4e40f8d9c713f/01_economist/te_2026.10.24/TheEconomist.2026.10.24.epub",
+   "duplicateOf": "translated-economist-2026-10-23-issue"
   },
   {
    "id": "translated-economist-2026-10-23-issue",
@@ -11167,7 +11237,10 @@
    "files": {
     "epub": "books/samples/economist/2026-08-22/zh.epub"
    },
-   "edition": "试读本"
+   "edition": "试读本",
+   "formatEditions": {
+    "pdf": "translated-economist-2026-08-21-issue"
+   }
   },
   {
    "id": "sample-economist-2026-08-22-en",
@@ -11180,7 +11253,8 @@
    "files": {
     "epub": "books/samples/economist/2026-08-22/en.epub"
    },
-   "edition": "试读本"
+   "edition": "试读本",
+   "duplicateOf": "weekly-economist-2026-08-22-issue"
   },
   {
    "id": "sample-economist-2026-09-12-bi",
@@ -11206,7 +11280,10 @@
    "files": {
     "epub": "books/samples/economist/2026-09-12/zh.epub"
    },
-   "edition": "试读本"
+   "edition": "试读本",
+   "formatEditions": {
+    "pdf": "translated-economist-2026-09-11-issue"
+   }
   },
   {
    "id": "sample-economist-2026-09-12-en",
@@ -11219,7 +11296,8 @@
    "files": {
     "epub": "books/samples/economist/2026-09-12/en.epub"
    },
-   "edition": "试读本"
+   "edition": "试读本",
+   "duplicateOf": "weekly-economist-2026-09-12-issue"
   },
   {
    "id": "sample-foreign-policy-fall-2026-bi",
@@ -11534,7 +11612,8 @@
     "epub": "books/samples/newyorker/2026-08-24/en.epub"
    },
    "edition": "试读本",
-   "titleKind": "dated"
+   "titleKind": "dated",
+   "duplicateOf": "english-newyorker-2026-08-24-issue"
   },
   {
    "id": "sample-pcworld-2026-09-01-bi",
