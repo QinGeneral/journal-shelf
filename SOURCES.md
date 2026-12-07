@@ -7,6 +7,10 @@
 - [Full Circle Magazine 第 109 期](https://dl.fullcirclemagazine.org/issue109_en.pdf)，2016 年 5 月。原文件保留各篇作者署名，文章以 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 发布。出版方为 [Full Circle Magazine](https://fullcirclemagazine.org/)。此处提供原始 PDF，封面和刊内素材均保留原有署名。
 - 首页静物插画由 AI 生成，用于表现历史期刊的装帧。期刊正文来自上列版本。
 
+### 外刊公开试读
+
+本批次收录了「外刊公开试读」目录提供的 54 个 EPUB 原件，共 15 种刊物、18 期。英文、中文和中英双语版分别保存在[试读文件目录](public/books/samples)。书架沿用来源标注的期号和语种，各条目的「来源」链接对应[试读站](https://mag.viatl.de/)的刊物、期号和版本。原刊及译文保留文件内署名。
+
 ## 上游项目与数据集
 
 [数据源目录](public/catalog.json)记录项目地址和逐期文件位置。主要 GitHub 项目由[子模块清单](.gitmodules)锁定版本，补充的历史期刊归档由[补录脚本](scripts/backfiles.py)锁定到指定提交。补录脚本按刊名、期号、语言和文件格式比对，并用 Git 文件哈希识别不同归档中的相同文件。已收录的一期如缺少另一种格式，直接补在原条目上。

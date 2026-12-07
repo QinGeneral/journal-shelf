@@ -6,6 +6,7 @@ import time
 from pathlib import Path
 from urllib.parse import quote
 from backfiles import extend
+from preview_editions import extend as add_preview_editions
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOS = {
@@ -136,6 +137,7 @@ add("mit-2005-04","mit","2005-04","2005 年 4 月刊","英文","mitpdf",
     {"pdf":"https://s3.amazonaws.com/files.technologyreview.com/p/pub/magazine/archive/MIT-Technology-Review-2005-04.pdf"})
 add("mit-corpus","mit","","历史科技文章 · 英文语料","英文","mitdata",sources[-2]["url"])
 extend(issues, sources, tree_at, blob_by_url)
+add_preview_editions(publications, sources, issues)
 if len(set(i["id"] for i in issues)) != len(issues):
     raise ValueError("Duplicate issue IDs")
 for issue in issues:

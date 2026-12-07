@@ -62,6 +62,76 @@
    "en": "Full Circle Magazine",
    "mark": "FC",
    "color": "#8d5434"
+  },
+  {
+   "id": "barrons",
+   "name": "巴伦周刊",
+   "en": "Barron's",
+   "mark": "B",
+   "color": "#40576a"
+  },
+  {
+   "id": "foreign-policy",
+   "name": "外交政策",
+   "en": "Foreign Policy",
+   "mark": "FP",
+   "color": "#a14636"
+  },
+  {
+   "id": "hbr",
+   "name": "哈佛商业评论",
+   "en": "Harvard Business Review",
+   "mark": "H",
+   "color": "#8d423b"
+  },
+  {
+   "id": "moneyweek",
+   "name": "财富周刊",
+   "en": "MoneyWeek",
+   "mark": "MW",
+   "color": "#536649"
+  },
+  {
+   "id": "national-geographic",
+   "name": "国家地理",
+   "en": "National Geographic",
+   "mark": "NG",
+   "color": "#866829"
+  },
+  {
+   "id": "new-scientist",
+   "name": "新科学家",
+   "en": "New Scientist",
+   "mark": "NS",
+   "color": "#405f76"
+  },
+  {
+   "id": "pcworld",
+   "name": "电脑世界",
+   "en": "PCWorld",
+   "mark": "PC",
+   "color": "#8c4b38"
+  },
+  {
+   "id": "scientific-american",
+   "name": "科学美国人",
+   "en": "Scientific American",
+   "mark": "SA",
+   "color": "#475b74"
+  },
+  {
+   "id": "smithsonian",
+   "name": "史密森尼",
+   "en": "Smithsonian Magazine",
+   "mark": "S",
+   "color": "#466e73"
+  },
+  {
+   "id": "time",
+   "name": "时代周刊",
+   "en": "TIME",
+   "mark": "T",
+   "color": "#a03e39"
   }
  ],
  "sources": [
@@ -213,6 +283,12 @@
    "url": "https://github.com/0xjoseangel/DANGER-THEORY-DT-",
    "note": "来自档案目录的原报扫描选页。直接读取 Git LFS 中的 PDF。",
    "revision": "fbb7cba118f3e4013fff73fc168fd0233870cabb"
+  },
+  {
+   "id": "public-samples",
+   "title": "外刊公开试读",
+   "url": "https://mag.viatl.de/",
+   "note": "按期收录英文、中文和中英双语 EPUB，文件随书架保存。"
   }
  ],
  "issues": [
@@ -10553,6 +10629,654 @@
    "url": "https://github.com/0xjoseangel/DANGER-THEORY-DT-/blob/fbb7cba118f3e4013fff73fc168fd0233870cabb/archivos_AlainNaef/archives/Financial%20Times/1992-06-22%20Irish%20referundum%20sparks%20rally.pdf",
    "files": {
     "pdf": "https://media.githubusercontent.com/media/0xjoseangel/DANGER-THEORY-DT-/fbb7cba118f3e4013fff73fc168fd0233870cabb/archivos_AlainNaef/archives/Financial%20Times/1992-06-22%20Irish%20referundum%20sparks%20rally.pdf"
+   }
+  },
+  {
+   "id": "sample-atlantic-2026-10-bi",
+   "pub": "atlantic",
+   "date": "2026-10",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=the-atlantic&issue=2026-10&edition=bi",
+   "files": {
+    "epub": "books/samples/atlantic/2026-10/bi.epub"
+   }
+  },
+  {
+   "id": "sample-atlantic-2026-10-zh",
+   "pub": "atlantic",
+   "date": "2026-10",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=the-atlantic&issue=2026-10&edition=zh",
+   "files": {
+    "epub": "books/samples/atlantic/2026-10/zh.epub"
+   }
+  },
+  {
+   "id": "sample-atlantic-2026-10-en",
+   "pub": "atlantic",
+   "date": "2026-10",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=the-atlantic&issue=2026-10&edition=en",
+   "files": {
+    "epub": "books/samples/atlantic/2026-10/en.epub"
+   }
+  },
+  {
+   "id": "sample-barrons-2026-08-24-bi",
+   "pub": "barrons",
+   "date": "2026-08-24",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=barrons&issue=2026-08-24&edition=bi",
+   "files": {
+    "epub": "books/samples/barrons/2026-08-24/bi.epub"
+   }
+  },
+  {
+   "id": "sample-barrons-2026-08-24-zh",
+   "pub": "barrons",
+   "date": "2026-08-24",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=barrons&issue=2026-08-24&edition=zh",
+   "files": {
+    "epub": "books/samples/barrons/2026-08-24/zh.epub"
+   }
+  },
+  {
+   "id": "sample-barrons-2026-08-24-en",
+   "pub": "barrons",
+   "date": "2026-08-24",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=barrons&issue=2026-08-24&edition=en",
+   "files": {
+    "epub": "books/samples/barrons/2026-08-24/en.epub"
+   }
+  },
+  {
+   "id": "sample-barrons-2026-09-07-bi",
+   "pub": "barrons",
+   "date": "2026-09-07",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=barrons&issue=2026-09-07&edition=bi",
+   "files": {
+    "epub": "books/samples/barrons/2026-09-07/bi.epub"
+   }
+  },
+  {
+   "id": "sample-barrons-2026-09-07-zh",
+   "pub": "barrons",
+   "date": "2026-09-07",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=barrons&issue=2026-09-07&edition=zh",
+   "files": {
+    "epub": "books/samples/barrons/2026-09-07/zh.epub"
+   }
+  },
+  {
+   "id": "sample-barrons-2026-09-07-en",
+   "pub": "barrons",
+   "date": "2026-09-07",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=barrons&issue=2026-09-07&edition=en",
+   "files": {
+    "epub": "books/samples/barrons/2026-09-07/en.epub"
+   }
+  },
+  {
+   "id": "sample-bloomberg-2026-10-01-bi",
+   "pub": "bloomberg",
+   "date": "2026-10-01",
+   "title": "彭博商业周刊 · Bloomberg Businessweek · 中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=bloomberg-businessweek&issue=2026-10-01&edition=bi",
+   "files": {
+    "epub": "books/samples/bloomberg/2026-10-01/bi.epub"
+   }
+  },
+  {
+   "id": "sample-bloomberg-2026-10-01-zh",
+   "pub": "bloomberg",
+   "date": "2026-10-01",
+   "title": "彭博商业周刊 · Bloomberg Businessweek · 中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=bloomberg-businessweek&issue=2026-10-01&edition=zh",
+   "files": {
+    "epub": "books/samples/bloomberg/2026-10-01/zh.epub"
+   }
+  },
+  {
+   "id": "sample-bloomberg-2026-10-01-en",
+   "pub": "bloomberg",
+   "date": "2026-10-01",
+   "title": "彭博商业周刊 · Bloomberg Businessweek · 英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=bloomberg-businessweek&issue=2026-10-01&edition=en",
+   "files": {
+    "epub": "books/samples/bloomberg/2026-10-01/en.epub"
+   }
+  },
+  {
+   "id": "sample-economist-2026-08-22-bi",
+   "pub": "economist",
+   "date": "2026-08-22",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=the-economist&issue=2026-08-22&edition=bi",
+   "files": {
+    "epub": "books/samples/economist/2026-08-22/bi.epub"
+   }
+  },
+  {
+   "id": "sample-economist-2026-08-22-zh",
+   "pub": "economist",
+   "date": "2026-08-22",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=the-economist&issue=2026-08-22&edition=zh",
+   "files": {
+    "epub": "books/samples/economist/2026-08-22/zh.epub"
+   }
+  },
+  {
+   "id": "sample-economist-2026-08-22-en",
+   "pub": "economist",
+   "date": "2026-08-22",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=the-economist&issue=2026-08-22&edition=en",
+   "files": {
+    "epub": "books/samples/economist/2026-08-22/en.epub"
+   }
+  },
+  {
+   "id": "sample-economist-2026-09-12-bi",
+   "pub": "economist",
+   "date": "2026-09-12",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=the-economist&issue=2026-09-12&edition=bi",
+   "files": {
+    "epub": "books/samples/economist/2026-09-12/bi.epub"
+   }
+  },
+  {
+   "id": "sample-economist-2026-09-12-zh",
+   "pub": "economist",
+   "date": "2026-09-12",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=the-economist&issue=2026-09-12&edition=zh",
+   "files": {
+    "epub": "books/samples/economist/2026-09-12/zh.epub"
+   }
+  },
+  {
+   "id": "sample-economist-2026-09-12-en",
+   "pub": "economist",
+   "date": "2026-09-12",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=the-economist&issue=2026-09-12&edition=en",
+   "files": {
+    "epub": "books/samples/economist/2026-09-12/en.epub"
+   }
+  },
+  {
+   "id": "sample-foreign-policy-fall-2026-bi",
+   "pub": "foreign-policy",
+   "date": "2026 年秋季",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=foreign-policy&issue=fall-2026&edition=bi",
+   "files": {
+    "epub": "books/samples/foreign-policy/fall-2026/bi.epub"
+   }
+  },
+  {
+   "id": "sample-foreign-policy-fall-2026-zh",
+   "pub": "foreign-policy",
+   "date": "2026 年秋季",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=foreign-policy&issue=fall-2026&edition=zh",
+   "files": {
+    "epub": "books/samples/foreign-policy/fall-2026/zh.epub"
+   }
+  },
+  {
+   "id": "sample-foreign-policy-fall-2026-en",
+   "pub": "foreign-policy",
+   "date": "2026 年秋季",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=foreign-policy&issue=fall-2026&edition=en",
+   "files": {
+    "epub": "books/samples/foreign-policy/fall-2026/en.epub"
+   }
+  },
+  {
+   "id": "sample-hbr-2026-09-01-bi",
+   "pub": "hbr",
+   "date": "2026-09-01",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=harvard-business-review&issue=2026-09-01&edition=bi",
+   "files": {
+    "epub": "books/samples/hbr/2026-09-01/bi.epub"
+   }
+  },
+  {
+   "id": "sample-hbr-2026-09-01-zh",
+   "pub": "hbr",
+   "date": "2026-09-01",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=harvard-business-review&issue=2026-09-01&edition=zh",
+   "files": {
+    "epub": "books/samples/hbr/2026-09-01/zh.epub"
+   }
+  },
+  {
+   "id": "sample-hbr-2026-09-01-en",
+   "pub": "hbr",
+   "date": "2026-09-01",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=harvard-business-review&issue=2026-09-01&edition=en",
+   "files": {
+    "epub": "books/samples/hbr/2026-09-01/en.epub"
+   }
+  },
+  {
+   "id": "sample-mit-2026-09-01-bi",
+   "pub": "mit",
+   "date": "2026-09-01",
+   "title": "The Kids Issue · 中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=mit-technology-review&issue=2026-09-01&edition=bi",
+   "files": {
+    "epub": "books/samples/mit/2026-09-01/bi.epub"
+   }
+  },
+  {
+   "id": "sample-mit-2026-09-01-zh",
+   "pub": "mit",
+   "date": "2026-09-01",
+   "title": "The Kids Issue · 中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=mit-technology-review&issue=2026-09-01&edition=zh",
+   "files": {
+    "epub": "books/samples/mit/2026-09-01/zh.epub"
+   }
+  },
+  {
+   "id": "sample-mit-2026-09-01-en",
+   "pub": "mit",
+   "date": "2026-09-01",
+   "title": "The Kids Issue · 英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=mit-technology-review&issue=2026-09-01&edition=en",
+   "files": {
+    "epub": "books/samples/mit/2026-09-01/en.epub"
+   }
+  },
+  {
+   "id": "sample-moneyweek-issue-1326-bi",
+   "pub": "moneyweek",
+   "date": "第 1326 期",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=money-week&issue=issue-1326&edition=bi",
+   "files": {
+    "epub": "books/samples/moneyweek/issue-1326/bi.epub"
+   }
+  },
+  {
+   "id": "sample-moneyweek-issue-1326-zh",
+   "pub": "moneyweek",
+   "date": "第 1326 期",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=money-week&issue=issue-1326&edition=zh",
+   "files": {
+    "epub": "books/samples/moneyweek/issue-1326/zh.epub"
+   }
+  },
+  {
+   "id": "sample-moneyweek-issue-1326-en",
+   "pub": "moneyweek",
+   "date": "第 1326 期",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=money-week&issue=issue-1326&edition=en",
+   "files": {
+    "epub": "books/samples/moneyweek/issue-1326/en.epub"
+   }
+  },
+  {
+   "id": "sample-national-geographic-2026-10-bi",
+   "pub": "national-geographic",
+   "date": "2026-10",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=national-geographic&issue=2026-10&edition=bi",
+   "files": {
+    "epub": "books/samples/national-geographic/2026-10/bi.epub"
+   }
+  },
+  {
+   "id": "sample-national-geographic-2026-10-zh",
+   "pub": "national-geographic",
+   "date": "2026-10",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=national-geographic&issue=2026-10&edition=zh",
+   "files": {
+    "epub": "books/samples/national-geographic/2026-10/zh.epub"
+   }
+  },
+  {
+   "id": "sample-national-geographic-2026-10-en",
+   "pub": "national-geographic",
+   "date": "2026-10",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=national-geographic&issue=2026-10&edition=en",
+   "files": {
+    "epub": "books/samples/national-geographic/2026-10/en.epub"
+   }
+  },
+  {
+   "id": "sample-new-scientist-2026-09-05-bi",
+   "pub": "new-scientist",
+   "date": "2026-09-05",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=new-scientist&issue=2026-09-05&edition=bi",
+   "files": {
+    "epub": "books/samples/new-scientist/2026-09-05/bi.epub"
+   }
+  },
+  {
+   "id": "sample-new-scientist-2026-09-05-zh",
+   "pub": "new-scientist",
+   "date": "2026-09-05",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=new-scientist&issue=2026-09-05&edition=zh",
+   "files": {
+    "epub": "books/samples/new-scientist/2026-09-05/zh.epub"
+   }
+  },
+  {
+   "id": "sample-new-scientist-2026-09-05-en",
+   "pub": "new-scientist",
+   "date": "2026-09-05",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=new-scientist&issue=2026-09-05&edition=en",
+   "files": {
+    "epub": "books/samples/new-scientist/2026-09-05/en.epub"
+   }
+  },
+  {
+   "id": "sample-new-scientist-2026-09-09-bi",
+   "pub": "new-scientist",
+   "date": "2026-09-09",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=new-scientist&issue=2026-09-09&edition=bi",
+   "files": {
+    "epub": "books/samples/new-scientist/2026-09-09/bi.epub"
+   }
+  },
+  {
+   "id": "sample-new-scientist-2026-09-09-zh",
+   "pub": "new-scientist",
+   "date": "2026-09-09",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=new-scientist&issue=2026-09-09&edition=zh",
+   "files": {
+    "epub": "books/samples/new-scientist/2026-09-09/zh.epub"
+   }
+  },
+  {
+   "id": "sample-new-scientist-2026-09-09-en",
+   "pub": "new-scientist",
+   "date": "2026-09-09",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=new-scientist&issue=2026-09-09&edition=en",
+   "files": {
+    "epub": "books/samples/new-scientist/2026-09-09/en.epub"
+   }
+  },
+  {
+   "id": "sample-newyorker-2026-08-24-bi",
+   "pub": "newyorker",
+   "date": "2026-08-24",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=the-new-yorker&issue=2026-08-24&edition=bi",
+   "files": {
+    "epub": "books/samples/newyorker/2026-08-24/bi.epub"
+   }
+  },
+  {
+   "id": "sample-newyorker-2026-08-24-zh",
+   "pub": "newyorker",
+   "date": "2026-08-24",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=the-new-yorker&issue=2026-08-24&edition=zh",
+   "files": {
+    "epub": "books/samples/newyorker/2026-08-24/zh.epub"
+   }
+  },
+  {
+   "id": "sample-newyorker-2026-08-24-en",
+   "pub": "newyorker",
+   "date": "2026-08-24",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=the-new-yorker&issue=2026-08-24&edition=en",
+   "files": {
+    "epub": "books/samples/newyorker/2026-08-24/en.epub"
+   }
+  },
+  {
+   "id": "sample-pcworld-2026-09-01-bi",
+   "pub": "pcworld",
+   "date": "2026-09-01",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=pcworld&issue=2026-09-01&edition=bi",
+   "files": {
+    "epub": "books/samples/pcworld/2026-09-01/bi.epub"
+   }
+  },
+  {
+   "id": "sample-pcworld-2026-09-01-zh",
+   "pub": "pcworld",
+   "date": "2026-09-01",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=pcworld&issue=2026-09-01&edition=zh",
+   "files": {
+    "epub": "books/samples/pcworld/2026-09-01/zh.epub"
+   }
+  },
+  {
+   "id": "sample-pcworld-2026-09-01-en",
+   "pub": "pcworld",
+   "date": "2026-09-01",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=pcworld&issue=2026-09-01&edition=en",
+   "files": {
+    "epub": "books/samples/pcworld/2026-09-01/en.epub"
+   }
+  },
+  {
+   "id": "sample-scientific-american-2026-10-01-bi",
+   "pub": "scientific-american",
+   "date": "2026-10-01",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=scientific-american&issue=2026-10-01&edition=bi",
+   "files": {
+    "epub": "books/samples/scientific-american/2026-10-01/bi.epub"
+   }
+  },
+  {
+   "id": "sample-scientific-american-2026-10-01-zh",
+   "pub": "scientific-american",
+   "date": "2026-10-01",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=scientific-american&issue=2026-10-01&edition=zh",
+   "files": {
+    "epub": "books/samples/scientific-american/2026-10-01/zh.epub"
+   }
+  },
+  {
+   "id": "sample-scientific-american-2026-10-01-en",
+   "pub": "scientific-american",
+   "date": "2026-10-01",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=scientific-american&issue=2026-10-01&edition=en",
+   "files": {
+    "epub": "books/samples/scientific-american/2026-10-01/en.epub"
+   }
+  },
+  {
+   "id": "sample-smithsonian-2026-09-01-bi",
+   "pub": "smithsonian",
+   "date": "2026-09-01",
+   "title": "9/10 月合刊 · 中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=smithsonian&issue=2026-09-01&edition=bi",
+   "files": {
+    "epub": "books/samples/smithsonian/2026-09-01/bi.epub"
+   }
+  },
+  {
+   "id": "sample-smithsonian-2026-09-01-zh",
+   "pub": "smithsonian",
+   "date": "2026-09-01",
+   "title": "9/10 月合刊 · 中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=smithsonian&issue=2026-09-01&edition=zh",
+   "files": {
+    "epub": "books/samples/smithsonian/2026-09-01/zh.epub"
+   }
+  },
+  {
+   "id": "sample-smithsonian-2026-09-01-en",
+   "pub": "smithsonian",
+   "date": "2026-09-01",
+   "title": "9/10 月合刊 · 英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=smithsonian&issue=2026-09-01&edition=en",
+   "files": {
+    "epub": "books/samples/smithsonian/2026-09-01/en.epub"
+   }
+  },
+  {
+   "id": "sample-time-2026-09-07-bi",
+   "pub": "time",
+   "date": "2026-09-07",
+   "title": "中英双语试读本",
+   "lang": "中英双语",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=time&issue=2026-09-07&edition=bi",
+   "files": {
+    "epub": "books/samples/time/2026-09-07/bi.epub"
+   }
+  },
+  {
+   "id": "sample-time-2026-09-07-zh",
+   "pub": "time",
+   "date": "2026-09-07",
+   "title": "中文试读本",
+   "lang": "中文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=time&issue=2026-09-07&edition=zh",
+   "files": {
+    "epub": "books/samples/time/2026-09-07/zh.epub"
+   }
+  },
+  {
+   "id": "sample-time-2026-09-07-en",
+   "pub": "time",
+   "date": "2026-09-07",
+   "title": "英文试读本",
+   "lang": "英文",
+   "source": "public-samples",
+   "url": "https://mag.viatl.de/reader?book=time&issue=2026-09-07&edition=en",
+   "files": {
+    "epub": "books/samples/time/2026-09-07/en.epub"
    }
   }
  ]
