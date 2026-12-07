@@ -1,0 +1,67 @@
+import { EventBus, PDFViewer } from "pdfjs-dist/web/pdf_viewer.mjs";
+import "pdfjs-dist/web/pdf_viewer.css";
+
+// Earlier releases saved the page number alone. New positions also retain the
+// viewport's top edge in PDF coordinates, independent of the screen width.
+function savedLocation(value, count) {
+  let location;
+  try {
+    location = JSON.parse(value);
+  } catch {
+    return { page: 1 };
+  }
+  const page = typeof location === "number" ? location : location?.page;
+  if (!Number.isInteger(page) || page < 1 || page > count) return { page: 1 };
+  return { page, top: location?.top };
+}
+
+export function mountPDFScroll({ doc, view, toc, position, session, saved, save, ready, failed }) {
+  const pages = document.createElement("div");
+  pages.className = "pdfViewer";
+  view.replaceChildren(pages);
+  const bus = new EventBus();
+  const viewer = new PDFViewer({
+    container: view,
+    viewer: pages,
+    eventBus: bus,
+    abortSignal: session.abort.signal,
+    removePageBorders: true,
+    annotationMode: 0,
+  });
+  session.pdfViewer = viewer;
+
+  const target = savedLocation(saved, doc.numPages);
+  bus.on("pagesinit", () => {
+    viewer.currentScaleValue = "page-width";
+    if (Number.isFinite(target.top)) {
+      viewer.scrollPageIntoView({
+        pageNumber: target.page,
+        destArray: [null, { name: "XYZ" }, 0, target.top, null],
+      });
+    } else {
+      viewer.currentPageNumber = target.page;
+    }
+    for (let n = 1; n <= doc.numPages; n++) toc.add(new Option("第 " + n + " 页", n));
+    toc.setAttribute("aria-label", "跳转至页码");
+    toc.onchange = () => { viewer.currentPageNumber = Number(toc.value); };
+    toc.hidden = false;
+    viewer.update();
+  });
+  bus.on("updateviewarea", ({ location }) => {
+    if (session.abort.signal.aborted) return;
+    const page = viewer.currentPageNumber;
+    position.textContent = page + " / " + doc.numPages;
+    toc.value = String(page);
+    save(JSON.stringify({ page: location.pageNumber, top: location.top }));
+  });
+  bus.on("pagerendered", ({ error }) => { if (error) failed(); else ready(); });
+  let width = view.clientWidth;
+  session.observer = new ResizeObserver(() => {
+    if (view.clientWidth !== width && viewer.pagesCount) {
+      width = view.clientWidth;
+      viewer.currentScaleValue = "page-width";
+    }
+  });
+  session.observer.observe(view);
+  viewer.setDocument(doc);
+}

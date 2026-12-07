@@ -2,9 +2,7 @@ const byId = (id) => document.getElementById(id);
 const dialog = byId("reader"),
   view = byId("reader-view"),
   status = byId("reader-status");
-const prev = byId("previous"),
-  next = byId("next"),
-  toc = byId("toc"),
+const toc = byId("toc"),
   position = byId("position");
 let current;
 function progress(key, value) {
@@ -17,17 +15,15 @@ function progress(key, value) {
 }
 function dispose() {
   if (!current) return;
+  current.pdfViewer?.setDocument(null);
   current.abort.abort();
   current.observer?.disconnect();
-  clearTimeout(current.timer);
-  current.pageTask?.cancel();
   current.pdfTask?.destroy()?.catch(() => {});
   try {
     current.book?.destroy();
   } catch {
     /* Book may still be opening. */
   }
-  document.removeEventListener("keydown", current.keys);
   current = null;
 }
 export function closeReader() {
@@ -66,67 +62,15 @@ async function displayPDF(s, bytes) {
   });
   const doc = await s.pdfTask.promise;
   if (current !== s) return;
-  let number = Math.max(
-      1,
-      Math.min(doc.numPages, Number(progress(s.key)) || 1),
-    ),
-    generation = 0;
-  async function paint(n) {
-    const ticket = ++generation;
-    number = Math.max(1, Math.min(doc.numPages, n));
-    const actual = number;
-    s.pageTask?.cancel();
-    prev.disabled = actual === 1;
-    next.disabled = actual === doc.numPages;
-    position.textContent = actual + " / " + doc.numPages;
-    toc.value = String(actual);
-    const page = await doc.getPage(actual);
-    if (current !== s || ticket !== generation) return;
-    const initial = page.getViewport({ scale: 1 });
-    const width = Math.max(180, Math.min(view.clientWidth - 28, 1100));
-    const viewport = page.getViewport({ scale: width / initial.width });
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const canvas = document.createElement("canvas");
-    canvas.setAttribute("aria-label", "PDF 第 " + actual + " 页");
-    canvas.width = Math.round(viewport.width * dpr);
-    canvas.height = Math.round(viewport.height * dpr);
-    canvas.style.width = viewport.width + "px";
-    canvas.style.height = viewport.height + "px";
-    const task = page.render({
-      canvasContext: canvas.getContext("2d"),
-      viewport,
-      transform: [dpr, 0, 0, dpr, 0, 0],
-    });
-    s.pageTask = task;
-    try {
-      await task.promise;
-    } catch (e) {
-      if (e.name === "RenderingCancelledException" || current !== s) return;
-      throw e;
-    }
-    if (current !== s || ticket !== generation) return;
-    view.replaceChildren(canvas);
-    view.scrollTop = 0;
-    progress(s.key, actual);
-    message("");
-  }
-  const go = (n) => paint(n).catch(() => failure(s));
-  for (let n = 1; n <= doc.numPages; n++)
-    toc.add(new Option("第 " + n + " 页", n));
-  toc.hidden = false;
-  toc.setAttribute("aria-label", "跳转至页码");
-  toc.onchange = () => go(Number(toc.value));
-  prev.onclick = () => go(number - 1);
-  next.onclick = () => go(number + 1);
-  let w = view.clientWidth;
-  s.observer = new ResizeObserver(() => {
-    if (w === view.clientWidth) return;
-    w = view.clientWidth;
-    clearTimeout(s.timer);
-    s.timer = setTimeout(() => go(number), 120);
+  const { mountPDFScroll } = await import("./pdf-scroll.js");
+  if (current !== s) return;
+  mountPDFScroll({
+    doc, view, toc, position, session: s,
+    saved: progress(s.key),
+    save: (value) => progress(s.key, value),
+    ready: () => { if (current === s) message(""); },
+    failed: () => failure(s),
   });
-  s.observer.observe(view);
-  await paint(number);
 }
 async function displayEPUB(s, bytes) {
   const { default: ePub } = await import("epubjs");
@@ -138,7 +82,9 @@ async function displayEPUB(s, bytes) {
   const rendition = book.renderTo(view, {
     width: "100%",
     height: "100%",
-    flow: "paginated",
+    manager: "continuous",
+    flow: "scrolled-continuous",
+    axis: "vertical",
     spread: "none",
     allowScriptedContent: false,
     allowPopups: false,
@@ -148,31 +94,19 @@ async function displayEPUB(s, bytes) {
     p: { "line-height": "1.65" },
     img: { "max-width": "100%" },
   });
-  const navigate = async (direction) => {
-    try {
-      await rendition[direction]();
-    } catch {
-      failure(s);
-    }
-  };
-  prev.onclick = () => navigate("prev");
-  next.onclick = () => navigate("next");
+  rendition.on("displayed", () => {
+    // epub.js can mark a no-op scroll to the current offset as silent. Let the
+    // next user scroll load adjacent sections even if it reaches the edge.
+    rendition.manager.ignore = false;
+  });
   rendition.on("relocated", (loc) => {
     if (current !== s) return;
-    prev.disabled = loc.atStart;
-    next.disabled = loc.atEnd;
-    const d = loc.start.displayed;
-    position.textContent =
-      "第 " + (loc.start.index + 1) + " 节 · " + d.page + " / " + d.total;
+    position.textContent = "第 " + (loc.start.index + 1) + " / " + book.spine.length + " 节";
     progress(s.key, loc.start.cfi);
     const chapter = book.navigation.get(loc.start.href);
     toc.value = chapter?.href || "";
   });
   rendition.on("displayError", () => failure(s));
-  rendition.on("keyup", (e) => {
-    if (e.key === "ArrowRight" && !next.disabled) next.click();
-    if (e.key === "ArrowLeft" && !prev.disabled) prev.click();
-  });
   const nav = await book.loaded.navigation;
   if (current !== s) return;
   toc.add(new Option("跳转章节", ""));
@@ -244,22 +178,13 @@ export async function openReader(item) {
   source.hidden = !item.url;
   if (item.url) source.href = item.url;
   else source.removeAttribute("href");
-  prev.disabled = true;
-  next.disabled = true;
   toc.replaceChildren();
   toc.hidden = true;
-  prev.onclick = null;
-  next.onclick = null;
+  toc.onchange = null;
   position.textContent = "";
   message("正在打开 " + item.format.toUpperCase() + "…");
   if (!dialog.open) dialog.showModal();
   document.body.classList.add("reading");
-  s.keys = (e) => {
-    if (/SELECT|INPUT/.test(e.target.tagName)) return;
-    if (e.key === "ArrowRight" && !next.disabled) next.click();
-    if (e.key === "ArrowLeft" && !prev.disabled) prev.click();
-  };
-  document.addEventListener("keydown", s.keys);
   try {
     let bytes;
     if (item.input instanceof File) bytes = await item.input.arrayBuffer();
